@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Njoroge — Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for Njoroge, a student at African Leadership University, told as a journey from Kiambu to Kinangop to Kigali. Visitors scroll along an illustrated highland route, open journey stops, explore a mission to bridge the rural digital divide, and browse filterable project and skill sections. Deep highland green with a sunrise accent, parallax hills and scroll-drawn route lines; a traveller-themed personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, personal — a young traveller's story told with pride.
+   IDEA: a hand-drawn route map across the Kenyan highlands; Njoroge = the traveller.
+   PICTURE: layered Kinangop ridges at sunrise, a dotted road and a traveller marker that moves as you scroll.
+   COLOUR and TYPE: deep highland green, morning mist, sunrise coral; Archivo 800/900 titles + Instrument Sans.
+   LAYOUT: full-bleed hero scene, then a single vertical road the sections hang from, ending at the 2031 horizon. */
+:root{color-scheme:light dark;--bg:light-dark(#f1f4ee,#0b1610);--ink:light-dark(#11241a,#e6eee4);--mute:light-dark(#4b5e52,#a1b4a7);--card:light-dark(#fff,#12231a);--line:light-dark(#d2dcd1,#24392b);--hero:#0f2a1c;--mist:#e6eee4;--sun:#ff7a45;--leaf:#3fa66b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:22px;font-weight:800}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:18px;margin-top:14px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--sun);z-index:60}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px);color:var(--mist);transition:background .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
+.logo{font:900 20px Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px #ff7a4533}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:500;font-size:15px;opacity:.85}
+.links a:hover,.links a.on{opacity:1;background:#ffffff1a}
+.menu{display:none;background:none;border:1px solid #ffffff40;color:inherit;border-radius:99px;min-height:44px;padding:0 16px;font:inherit;cursor:pointer}
+@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;background:var(--hero);border-radius:16px;padding:8px;box-shadow:0 20px 40px #0006}.links.open{display:flex}.links a{padding:14px}}
+</style>
+<div class="bar" id="bar"></div>
+<nav id="nav">
+  <a class="logo" href="#top"><i></i>Njoroge</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a href="#journey">Journey</a><a href="#mission">Mission</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100svh;background:var(--hero);color:var(--mist);overflow:hidden;display:grid;align-items:end}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene .l{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(48px,9vh,110px);max-width:1240px;margin:0 auto;width:100%}
+.hcopy small{display:inline-flex;gap:8px;align-items:center;font-size:15px;background:#0f2a1ccc;border:1px solid #ffffff26;padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.hero h1{font-size:clamp(52px,11vw,148px);font-weight:900;letter-spacing:-.04em;text-shadow:0 4px 30px #0f2a1c}
+.hero h1 span{color:var(--sun)}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:44ch;margin-top:18px;text-shadow:0 2px 14px #0f2a1c}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;transition:transform .2s,background .2s}
+.btn.fill{background:var(--sun);border-color:var(--sun);color:#1a0d06}
+.btn:hover{transform:translateY(-2px)}
+.scroll-hint{position:absolute;right:max(5vw,16px);bottom:36px;z-index:2;font-size:14px;opacity:.75;writing-mode:vertical-rl;letter-spacing:.05em}
+@media(max-width:600px){.scroll-hint{display:none}}
+</style>
+<header class="hero" id="top">
+  <svg class="scene" id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a1c"/><stop offset=".55" stop-color="#2b4a32"/><stop offset=".8" stop-color="#c9764d"/><stop offset="1" stop-color="#ffb07a"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd2a8"/><stop offset=".35" stop-color="#ff9a5e" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
+      <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8a6a"/><stop offset="1" stop-color="#3e5c42"/></linearGradient>
+      <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6b46"/><stop offset="1" stop-color="#244330"/></linearGradient>
+      <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c5a37"/><stop offset="1" stop-color="#163322"/></linearGradient>
+      <linearGradient id="r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3d27"/><stop offset="1" stop-color="#0f2a1c"/></linearGradient>
+      <pattern id="rows" width="22" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><rect width="22" height="10" fill="none"/><path d="M0 5h22" stroke="#4f8a57" stroke-width="3" opacity=".55"/></pattern>
+    </defs>
+    <rect width="1200" height="800" fill="url(#sky)"/>
+    <g class="l" data-d="6"><circle cx="820" cy="470" r="260" fill="url(#glow)"/><circle cx="820" cy="470" r="62" fill="#ffd9b0"/></g>
+    <g class="l" data-d="10"><path d="M0 470 C150 420 260 440 380 410 S620 360 760 400 1000 430 1200 390 V800 H0Z" fill="url(#r1)" opacity=".9"/></g>
+    <g class="l" data-d="18">
+      <path d="M-40 540 C120 480 260 500 420 470 S700 430 860 480 1080 520 1240 470 V800 H-40Z" fill="url(#r2)"/>
+      <path d="M380 520 C520 470 700 455 860 500 L900 600 L360 620Z" fill="url(#rows)" opacity=".8"/>
+    </g>
+    <g class="l" data-d="28">
+      <path d="M-60 620 C140 560 300 600 480 570 S820 540 1000 600 1180 620 1260 580 V800 H-60Z" fill="url(#r3)"/>
+      <g fill="#10291b"><path d="M150 588l14-44 14 44z"/><path d="M175 592l10-32 10 32z"/><path d="M1040 606l16-50 16 50z"/><path d="M1068 610l11-34 11 34z"/><path d="M640 565l12-38 12 38z"/></g>
+    </g>
+    <g class="l" data-d="40">
+      <path d="M-80 700 C160 650 360 690 600 660 S980 640 1280 690 V800 H-80Z" fill="url(#r4)"/>
+      <path id="trail" d="M-20 780 C180 740 260 690 420 672 S640 640 760 600 960 520 1040 470" fill="none" stroke="#ffd9b0" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14" opacity=".85"/>
+      <g id="trav"><circle r="16" fill="#ff7a45" opacity=".25"/><circle r="8" fill="#ff7a45" stroke="#ffe7d2" stroke-width="3"/></g>
+    </g>
+  </svg>
+  <div class="hcopy">
+    <small>African Leadership University · Kigali</small>
+    <h1>Njoroge<span>.</span></h1>
+    <p>In Kikuyu my name means <em>a traveller</em>. Born in Kiambu, raised in Kinangop, now building a future where rural Kenya is not left offline.</p>
+    <div class="cta"><a class="btn fill" href="#journey">Walk the road</a><a class="btn" href="#projects">See my work</a></div>
+  </div>
+  <div class="scroll-hint">Scroll to travel ↓</div>
+</header>
+
+<style>
+#journey{background:var(--bg)}
+.road{position:relative;margin-top:56px;display:grid;gap:clamp(28px,5vw,64px)}
+.road::before,.road .fillr{content:"";position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:4px}
+.road::before{bottom:0;background:repeating-linear-gradient(var(--line) 0 10px,transparent 10px 20px)}
+.road .fillr{height:0;background:var(--sun)}
+.stop{position:relative;width:calc(50% - 44px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 18px 40px -28px #0f2a1c66}
+.stop:nth-child(odd){margin-left:auto}
+.stop::after{content:"";position:absolute;top:30px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--leaf)}
+.stop:nth-child(odd)::after{left:-54px}.stop:nth-child(even)::after{right:-54px}
+.stop.in::after{border-color:var(--sun);background:var(--sun)}
+.when{font-weight:600;color:var(--leaf);font-size:15px;margin-bottom:6px}
+.stop p{margin:.6em 0 0;color:var(--mute)}
+.stop button{margin-top:12px;background:none;border:0;color:var(--ink);font:600 15px inherit;font-family:inherit;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.more>div{overflow:hidden}
+.stop.open .more{grid-template-rows:1fr}
+.lesson{margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--sun) 12%,transparent);color:var(--ink)}
+@media(max-width:760px){.road::before,.road .fillr{left:14px}.stop,.stop:nth-child(odd){width:auto;margin-left:44px}.stop:nth-child(odd)::after,.stop:nth-child(even)::after{left:-41px;right:auto}}
+</style>
+<section class="band" id="journey">
+  <div class="wrap">
+    <h2 class="reveal">The road so far</h2>
+    <p class="lede reveal">Every place I have lived taught me something I still carry. Tap a stop to open the lesson.</p>
+    <div class="road" id="road">
+      <span class="fillr" id="fillr"></span>
+      <article class="stop reveal"><div class="when">Kiambu · the start</div><h3>Born in Kiambu</h3><p>Where my story begins, though I was too young to remember much before the move.</p><button aria-expanded="false">Open the lesson</button><div class="more"><div><div class="lesson">Some of the biggest turns in life happen before you can choose them. What you do with them later is yours.</div></div></div></article>
+      <article class="stop reveal"><div class="when">Kinangop · starting fresh</div><h3>Raised in the highlands</h3><p>After my parents separated we moved to Kinangop with little more than the clothes we carried.</p><button aria-expanded="false">Open the lesson</button><div class="more"><div><div class="lesson">Go where you are valued, and leave an environment that limits your growth — even if leaving means starting all over again.</div></div></div></article>
+      <article class="stop reveal"><div class="when">April 2015 · the tarmac road</div><h3>A small decision, a lasting scar</h3><p>Crossing the road alone led to an accident, a month in hospital and a scar on my forehead I still carry.</p><button aria-expanded="false">Open the lesson</button><div class="more"><div><div class="lesson">Decisions that seem insignificant can change a life. Make informed choices instead of always improvising.</div></div></div></article>
+      <article class="stop reveal"><div class="when">2021 · high school</div><h3>Seeing the digital gap</h3><p>Next to classmates from urban centres, I realised how little exposure to technology I had growing up.</p><button aria-expanded="false">Open the lesson</button><div class="more"><div><div class="lesson">A gap you can't see is the hardest to close. Naming it was the first step toward my mission.</div></div></div></article>
+      <article class="stop reveal"><div class="when">Kigali · African Leadership University</div><h3>Mission, not majors</h3><p>Choosing ALU put me among peers from across the continent and gave my story a direction.</p><button aria-expanded="false">Open the lesson</button><div class="more"><div><div class="lesson">Reflective thinking turned past decisions into a compass. I now choose with purpose.</div></div></div></article>
+      <article class="stop reveal"><div class="when">2031 · the horizon</div><h3>Building back home</h3><p>Graduated, and implementing my mission — starting in Kinangop, then scaling to rural areas beyond.</p><button aria-expanded="false">Open the lesson</button><div class="more"><div><div class="lesson">The journey is not about getting away from home. It is about bringing something back.</div></div></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+#mission{background:var(--hero);color:var(--mist)}
+#mission .lede{color:#c3d3c6}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:44px;align-items:start}
+.stat{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:24px;padding:28px}
+.stat h3{margin-bottom:22px}
+.row{margin-bottom:22px}
+.row .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.row .lab b{font:900 clamp(30px,4vw,44px) Archivo,sans-serif;color:var(--sun);white-space:nowrap}
+.track{height:18px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:var(--sun);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.track.r i{background:#8fc79a}
+.src{font-size:14px;color:#a9bcae;margin:0}
+.chal{display:grid;gap:12px}
+.chal button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:1px solid #ffffff26;border-radius:18px;padding:18px 20px;min-height:44px;transition:background .3s,border-color .3s}
+.chal button:hover{background:#ffffff0d}
+.chal button[aria-pressed=true]{background:#ff7a451f;border-color:var(--sun)}
+.chal .q{font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.chal .q::after{content:"+";font:800 22px Archivo,sans-serif;line-height:1;color:var(--sun)}
+.chal [aria-pressed=true] .q::after{content:"–"}
+.chal .a{display:none;color:#c3d3c6;margin-top:8px}
+.chal [aria-pressed=true] .a{display:block}
+.letter{margin-top:clamp(40px,6vw,80px);border-top:1px solid #ffffff26;padding-top:clamp(32px,5vw,56px)}
+.letter blockquote{margin:0;font:800 clamp(24px,3.6vw,40px)/1.2 Archivo,sans-serif;max-width:28ch;min-height:4.8em}
+.letter blockquote .cur{display:inline-block;width:.08em;height:.9em;background:var(--sun);vertical-align:-.1em;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.letter cite{display:block;margin-top:16px;font-style:normal;color:#a9bcae}
+@media(max-width:800px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="mission">
+  <div class="wrap">
+    <h2 class="reveal">Bridging the digital gap in rural Kenya</h2>
+    <p class="lede reveal">My mission: give marginalised rural communities access to tech education and future-ready skills, so they can thrive in a technology-driven economy.</p>
+    <div class="mgrid">
+      <div class="stat reveal" id="stat">
+        <h3>The divide, in two numbers</h3>
+        <div class="row"><div class="lab"><span>Urban Africans with internet access and digital skills</span><b data-n="53">0%</b></div><div class="track"><i data-w="53"></i></div></div>
+        <div class="row"><div class="lab"><span>Rural Africans with the same</span><b data-n="23">0%</b></div><div class="track r"><i data-w="23"></i></div></div>
+        <p class="src">Source: Dr Cosmas, “Connectivity for Everyone is Key to Africa’s Growth and Prosperity”.</p>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-bottom:16px">Obstacles I expect, and my plan</h3>
+        <div class="chal" id="chal">
+          <button aria-pressed="false"><div class="q">Unreliable electricity</div><div class="a">Power learning centres with alternative energy such as solar panels.</div></button>
+          <button aria-pressed="false"><div class="q">High cost of tech infrastructure</div><div class="a">Partner with NGOs that share the vision of digital inclusion.</div></button>
+          <button aria-pressed="false"><div class="q">Communities unfamiliar with digital learning</div><div class="a">Sensitise people on why digital skills matter, starting in Kinangop.</div></button>
+        </div>
+      </div>
+    </div>
+    <div class="letter reveal" id="letter">
+      <p style="color:#a9bcae;margin-bottom:12px">A note from my 2031 self</p>
+      <blockquote id="type" aria-label="It is easy to get swept up in the randomness of corporate tech opportunities, but always remember, your Ikigai lies in empowering your community."><span id="typed"></span><span class="cur"></span></blockquote>
+      <cite>— Njoroge, five years from now</cite>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s ease,box-shadow .25s;transform-style:preserve-3d}
+.card:hover{box-shadow:0 30px 50px -30px #0f2a1c88}
+.thumb{height:150px;display:grid;place-items:center;font:900 54px Archivo,sans-serif;color:#ffffffd9}
+.card .body{padding:20px 22px 24px}
+.card .tag{font-size:14px;font-weight:600;color:var(--leaf)}
+.card h3{margin:6px 0 8px}
+.card p{color:var(--mute);margin:0}
+.stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.stack span{font-size:13px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--leaf) 14%,transparent)}
+.empty{padding:40px;text-align:center;border:2px dashed var(--line);border-radius:22px;color:var(--mute)}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Projects</h2>
+    <p class="lede reveal">Things I have built and am building on the road.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="cards" id="cards"></div>
+    <p class="note" style="margin-top:16px">Placeholder cards — replace with your real projects.</p>
+  </div>
+</section>
+
+<style>
+#skills{background:color-mix(in srgb,var(--leaf) 9%,var(--bg))}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.cloud{display:flex;flex-wrap:wrap;gap:10px}
+.sk{min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Instrument Sans",sans-serif;cursor:pointer;transition:transform .2s,border-color .2s}
+.sk:hover{transform:translateY(-3px);border-color:var(--leaf)}
+.sk[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1a0d06}
+.detail{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.detail .g{font-weight:600;color:var(--leaf);font-size:15px}
+.detail h3{margin:6px 0 10px}
+.lvl{display:flex;gap:6px;margin-top:16px}
+.lvl i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.lvl i.on{background:var(--sun)}
+@media(max-width:800px){.sgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static}}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2 class="reveal">Skills</h2>
+    <p class="lede reveal">Tap a skill to see where I use it.</p>
+    <div class="sgrid">
+      <div><div class="cloud" id="cloud"></div><p class="note" style="margin-top:16px">Sample skills — swap in your own.</p></div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--hero);color:var(--mist)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:16px "Instrument Sans",sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid #ffffff33;background:#ffffff0d;color:var(--mist)}
+textarea{min-height:140px;resize:vertical}
+form .btn{justify-self:start;cursor:pointer;font:600 16px "Instrument Sans",sans-serif}
+.msg{min-height:1.6em;color:#ffcfb5;margin:0}
+.ways{display:grid;gap:12px}
+.way{padding:18px 20px;border:1px solid #ffffff26;border-radius:18px}
+.way span{display:block;font-size:14px;color:#a9bcae}
+footer{background:var(--hero);color:#a9bcae;padding:24px max(5vw,16px) 36px;border-top:1px solid #ffffff1a;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Let’s travel together</h2>
+    <p class="lede reveal" style="color:#c3d3c6">Partners, NGOs, mentors and fellow builders who care about digital inclusion — I would love to hear from you.</p>
+    <div class="cgrid">
+      <form id="form" class="reveal">
+        <label>Your name<input id="fname" name="name" autocomplete="name" required></label>
+        <label>Email<input id="femail" name="email" type="email" autocomplete="email" required></label>
+        <label>Message<textarea id="fmsg" name="message" required></textarea></label>
+        <button class="btn fill" type="submit">Send message</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+      <div class="ways reveal">
+        <div class="way"><span>Email</span>Add your email address</div>
+        <div class="way"><span>LinkedIn</span>Add your LinkedIn link</div>
+        <div class="way"><span>GitHub</span>Add your GitHub link</div>
+        <div class="way"><span>Based in</span>Kigali, Rwanda · from Kinangop, Kenya</div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Njoroge</span><span>Always on the go.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+
+/* ===== Edit your projects here ===== */
+const PROJECTS=[
+  {title:'Kinangop Digital Hub',type:'Mission',blurb:'Concept for a solar-powered community learning centre teaching digital literacy to young people in Kinangop.',stack:['Research','Community','Solar'],color:'#2c5a37',mark:'KD'},
+  {title:'Personal mission video',type:'ALU',blurb:'A short film on growing up with little exposure to technology, and why I want to change that.',stack:['Storytelling','Video'],color:'#c9764d',mark:'MV'},
+  {title:'This portfolio',type:'Code',blurb:'An interactive site that tells my story as a journey across the highlands.',stack:['HTML','CSS','JavaScript'],color:'#0f2a1c',mark:'</>'}
+];
+/* ===== Edit your skills here (level 1–5) ===== */
+const SKILLS=[
+  {name:'Reflective thinking',group:'Leadership',level:4,note:'Turning past decisions into lessons, sharpened through ALU’s Reflective Thinking class.'},
+  {name:'Decision making',group:'Leadership',level:4,note:'Weighing consequences before acting, small choices included.'},
+  {name:'Community engagement',group:'Leadership',level:3,note:'Rooted in my Kinangop upbringing and my digital-inclusion mission.'},
+  {name:'Storytelling',group:'Communication',level:4,note:'Personal essays and my mission video.'},
+  {name:'HTML & CSS',group:'Tech',level:2,note:'Building web pages, including this one.'},
+  {name:'JavaScript',group:'Tech',level:2,note:'Adding interactivity to the web.'},
+  {name:'Cross-cultural teamwork',group:'Communication',level:4,note:'Working with peers from across Africa at ALU.'}
+];
+
+/* nav + progress */
+const nav=$('#nav'),bar=$('#bar'),menu=$('#menu'),links=$('#links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+/* hero: parallax + traveller */
+const path=$('#trail'),trav=$('#trav'),layers=$$('.scene .l');
+const L=path.getTotalLength();
+const place=t=>{const p=path.getPointAtLength(L*Math.min(1,Math.max(0,t)));trav.setAttribute('transform',`translate(${p.x} ${p.y})`)};
+place(.08);
+if(!still){
+  $('.hero').addEventListener('pointermove',e=>{
+    const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    for(const g of layers){const d=+g.dataset.d;g.style.transform=`translate(${-x*d}px,${-y*d*.5}px)`}
+  });
+}
+
+/* journey route fill */
+const fillr=$('#fillr'),jr=document.getElementById('road');
+const onScroll=()=>{
+  const h=document.documentElement,max=h.scrollHeight-innerHeight;
+  bar.style.width=(max>0?scrollY/max*100:0)+'%';
+  nav.classList.toggle('solid',scrollY>40);
+  place(.08+Math.min(1,scrollY/innerHeight)*.92);
+  const r=jr.getBoundingClientRect(),p=(innerHeight*.6-r.top)/r.height;
+  fillr.style.height=Math.max(0,Math.min(1,p))*100+'%';
+  let cur='';for(const s of $$('section[id]'))if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;
+  for(const a of $$('.links a'))a.classList.toggle('on',a.getAttribute('href')==='#'+cur);
+};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+$$('.stop button').forEach(b=>b.addEventListener('click',()=>{
+  const s=b.closest('.stop'),o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close the lesson':'Open the lesson';
+}));
+
+/* reveal on view */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* stats count-up */
+const statIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;statIO.disconnect();
+  $$('#stat .track i').forEach(i=>i.style.width=i.dataset.w+'%');
+  $$('#stat b').forEach(b=>{const n=+b.dataset.n,t0=performance.now(),d=still?0:1600;
+    const step=t=>{const k=d?Math.min(1,(t-t0)/d):1;b.textContent=Math.round(n*(1-(1-k)**3))+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+},{threshold:.4});
+statIO.observe($('#stat'));
+
+$$('#chal button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+
+/* typewriter letter */
+const quote=$('#type').getAttribute('aria-label'),typed=$('#typed');
+const typeIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;typeIO.disconnect();
+  if(still){typed.textContent='“'+quote+'”';return}
+  let i=0;const full='“'+quote+'”';const tick=()=>{typed.textContent=full.slice(0,++i);if(i<full.length)setTimeout(tick,full[i-1]===','?260:32)};tick();
+},{threshold:.5});
+typeIO.observe($('#letter'));
+
+/* projects */
+const types=['All',...new Set(PROJECTS.map(p=>p.type))];let pick='All';
+const filters=$('#filters'),cards=$('#cards');
+const drawF=()=>{filters.innerHTML=types.map(t=>`<button class="chip" aria-pressed="${t===pick}" data-t="${esc(t)}">${esc(t)}</button>`).join('')};
+const drawP=()=>{const list=PROJECTS.filter(p=>pick==='All'||p.type===pick);
+  cards.innerHTML=list.length?list.map(p=>`<article class="card"><div class="thumb" style="background:${esc(p.color)}">${esc(p.mark)}</div><div class="body"><div class="tag">${esc(p.type)}</div><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div></article>`).join(''):'<div class="empty">Projects are on the way.</div>';
+  if(!still)$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+};
+filters.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pick=b.dataset.t;drawF();drawP()});
+drawF();drawP();
+
+/* skills */
+const cloud=$('#cloud'),detail=$('#detail');
+const showS=i=>{const s=SKILLS[i];
+  $$('.sk').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  detail.innerHTML=`<div class="g">${esc(s.group)}</div><h3>${esc(s.name)}</h3><p style="color:var(--mute);margin:0">${esc(s.note)}</p><div class="lvl" aria-label="Level ${s.level} of 5">${[1,2,3,4,5].map(n=>`<i class="${n<=s.level?'on':''}"></i>`).join('')}</div>`};
+cloud.innerHTML=SKILLS.map((s,i)=>`<button class="sk" data-i="${i}" aria-pressed="false">${esc(s.name)}</button>`).join('');
+cloud.addEventListener('click',e=>{const b=e.target.closest('.sk');if(b)showS(+b.dataset.i)});
+showS(0);
+
+/* contact (no backend yet) */
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+  $('#msg').textContent=`Thanks, ${$('#fname').value.trim()||'friend'} — this form isn’t connected to an inbox yet, so please use the email beside it.`;
+});
+}
+</script>
+</body>
+</html>
