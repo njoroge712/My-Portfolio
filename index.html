@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
 <title>Njoroge — Portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for Njoroge, a student at African Leadership University, told as a journey from Kiambu to Kinangop to Kigali. Opens on a full-screen photo of Njoroge; scrolling slides each section in sideways as fanned strips over a darkening previous panel, panoramic-style. Visitors open journey stops, explore a mission to bridge the rural digital divide, and browse filterable project and skill sections. Deep highland green with a sunrise accent and scroll-drawn route lines; a traveller-themed personal site.">
+<meta name="claude:search" content="A personal portfolio website for Njoroge, a student at African Leadership University, told as a journey from Kiambu to Kinangop to Kigali. Opens on a full-screen photo of Njoroge; scrolling slides each section in sideways as fanned strips over a darkening previous panel, panoramic-style. Visitors open journey stops, explore a mission to bridge the rural digital divide, and browse filterable project and skill sections. Black backgrounds with grey edges and light-blue buttons, and scroll-drawn route lines; a traveller-themed personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, confident, personal — a young traveller's story told with pride.
    IDEA: a hand-drawn route map across the Kenyan highlands; Njoroge = the traveller.
    PICTURE: Njoroge's own photo opens the trip; sections arrive like panels of a panorama.
-   COLOUR and TYPE: deep highland green, morning mist, sunrise coral; Archivo 800/900 titles + Instrument Sans.
+   COLOUR and TYPE: black for backgrounds and shadows, grey for edges and accents, light blue for buttons; Archivo 800/900 titles + Instrument Sans.
    LAYOUT: full-bleed hero scene, then a single vertical road the sections hang from, ending at the 2031 horizon. */
-:root{color-scheme:light dark;--bg:light-dark(#f1f4ee,#0b1610);--ink:light-dark(#11241a,#e6eee4);--mute:light-dark(#4b5e52,#a1b4a7);--card:light-dark(#fff,#12231a);--line:light-dark(#d2dcd1,#24392b);--hero:#0f2a1c;--mist:#e6eee4;--sun:#ff7a45;--leaf:#3fa66b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#111214;--hero:#050506;--card:#16171a;--ink:#eef1f4;--mist:#eef1f4;--mute:#a3a8b0;--line:#33363b;--edge:#4a4e55;--grey:#9aa0a8;--grey-hi:#d3d7dc;--blue:#9fd8ff;--blue-ink:#04121b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -28,14 +28,14 @@ a{color:inherit}
 .lede{color:var(--mute);font-size:18px;margin-top:14px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 /* Panoramic scroll: each section is a full-screen panel that slides in from the right
    as four fanned strips, while the panel underneath darkens. Turned on by JS (html.pano). */
-html.pano{scroll-behavior:auto}
+html.pano{scroll-behavior:auto;scrollbar-gutter:stable}
 html.pano,html.pano body{overscroll-behavior:none}
 html.pano #pano{position:fixed;inset:0;overflow:hidden}
 .panel{position:absolute;inset:0;overflow:hidden;background:var(--bg);will-change:transform}
-.panel+.panel{box-shadow:-30px 0 60px -10px #0009}
+.panel+.panel{box-shadow:-30px 0 60px -10px #000;border-left:1px solid var(--edge)}
 .panel>.inner{min-height:100svh;will-change:transform}
 .bands{position:absolute;inset:0;pointer-events:none;z-index:3}
 .bnd{position:absolute;left:0;width:100%;height:25%;overflow:hidden;will-change:transform;background:var(--bg)}
@@ -49,16 +49,16 @@ html.pano .inner.band,html.pano .inner>.band:first-child{padding-top:max(clamp(4
 <body>
 
 <style>
-.bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--sun);z-index:60}
+.bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grey-hi);z-index:60}
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px);color:var(--mist);transition:background .3s,box-shadow .3s}
-nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
+nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .logo{font:900 20px Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.logo i{width:12px;height:12px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px #ff7a4533}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--grey-hi);box-shadow:0 0 0 4px #9aa0a833}
 .links{display:flex;gap:2px;flex-wrap:wrap}
 .links a{text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:500;font-size:15px;opacity:.85}
-.links a:hover,.links a.on{opacity:1;background:#ffffff1a}
-.menu{display:none;background:none;border:1px solid #ffffff40;color:inherit;border-radius:99px;min-height:44px;padding:0 16px;font:inherit;cursor:pointer}
-@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;background:var(--hero);border-radius:16px;padding:8px;box-shadow:0 20px 40px #0006}.links.open{display:flex}.links a{padding:14px}}
+.links a:hover{opacity:1;background:#ffffff14}.links a.on{opacity:1;background:var(--blue);color:var(--blue-ink)}
+.menu{display:none;background:none;border:1px solid var(--edge);color:inherit;border-radius:99px;min-height:44px;padding:0 16px;font:inherit;cursor:pointer}
+@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;background:var(--hero);border-radius:16px;padding:8px;border:1px solid var(--line);box-shadow:0 20px 40px #000}.links.open{display:flex}.links a{padding:14px}}
 </style>
 <div class="bar" id="bar"></div>
 <nav id="nav">
@@ -74,16 +74,16 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
 .hero{position:relative;min-height:100svh;background:var(--hero);color:var(--mist);overflow:hidden;display:grid;align-items:end}
 .photo{position:absolute;inset:0;overflow:hidden;animation:heroIn 1.8s cubic-bezier(.22,1,.36,1) both}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:45% 28%;transform:scale(1.06);transition:transform .8s cubic-bezier(.2,.7,.2,1);display:block}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0f2a1c80 0%,#0f2a1c00 28%,#0f2a1c26 52%,#0f2a1cf2 100%),linear-gradient(90deg,#0f2a1c99 0%,#0f2a1c00 55%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#00000080 0%,#00000000 28%,#00000026 52%,#000000f2 100%),linear-gradient(90deg,#00000099 0%,#00000000 55%)}
 @keyframes heroIn{from{opacity:0;transform:scale(1.14)}}
 .hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(48px,9vh,110px);max-width:1240px;margin:0 auto;width:100%}
-.hcopy small{display:inline-flex;gap:8px;align-items:center;font-size:15px;background:#0f2a1ccc;border:1px solid #ffffff26;padding:6px 14px;border-radius:99px;margin-bottom:18px}
-.hero h1{font-size:clamp(52px,11vw,148px);font-weight:900;letter-spacing:-.04em;text-shadow:0 4px 30px #0f2a1c}
-.hero h1 span{color:var(--sun)}
-.hero p{font-size:clamp(17px,2vw,21px);max-width:44ch;margin-top:18px;text-shadow:0 2px 14px #0f2a1c}
+.hcopy small{display:inline-flex;gap:8px;align-items:center;font-size:15px;background:#000000b3;border:1px solid var(--edge);padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.hero h1{font-size:clamp(52px,11vw,148px);font-weight:900;letter-spacing:-.04em;text-shadow:0 4px 30px #000}
+.hero h1 span{color:var(--grey)}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:44ch;margin-top:18px;text-shadow:0 2px 14px #000}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;transition:transform .2s,background .2s}
-.btn.fill{background:var(--sun);border-color:var(--sun);color:#1a0d06}
+.btn{color:var(--blue)}.btn.fill{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}.btn.fill:hover{box-shadow:0 10px 30px -10px #9fd8ff80}
 .btn:hover{transform:translateY(-2px)}
 .scroll-hint{position:absolute;right:max(5vw,16px);bottom:36px;z-index:2;font-size:14px;opacity:.75;writing-mode:vertical-rl;letter-spacing:.05em}
 @media(max-width:600px){.scroll-hint{display:none}}
@@ -104,19 +104,19 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
 .road{position:relative;margin-top:56px;display:grid;gap:clamp(28px,5vw,64px)}
 .road::before,.road .fillr{content:"";position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:4px}
 .road::before{bottom:0;background:repeating-linear-gradient(var(--line) 0 10px,transparent 10px 20px)}
-.road .fillr{height:0;background:var(--sun)}
-.stop{position:relative;width:calc(50% - 44px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 18px 40px -28px #0f2a1c66}
+.road .fillr{height:0;background:var(--grey-hi)}
+.stop{position:relative;width:calc(50% - 44px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 18px 40px -20px #000}
 .stop:nth-child(odd){margin-left:auto}
-.stop::after{content:"";position:absolute;top:30px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--leaf)}
+.stop::after{content:"";position:absolute;top:30px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--edge)}
 .stop:nth-child(odd)::after{left:-54px}.stop:nth-child(even)::after{right:-54px}
-.stop.in::after{border-color:var(--sun);background:var(--sun)}
-.when{font-weight:600;color:var(--leaf);font-size:15px;margin-bottom:6px}
+.stop.in::after{border-color:var(--grey-hi);background:var(--grey-hi)}
+.when{font-weight:600;color:var(--grey);font-size:15px;margin-bottom:6px}
 .stop p{margin:.6em 0 0;color:var(--mute)}
-.stop button{margin-top:12px;background:none;border:0;color:var(--ink);font:600 15px inherit;font-family:inherit;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.stop button{margin-top:12px;background:none;border:0;color:var(--blue);font:600 15px inherit;font-family:inherit;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
 .more>div{overflow:hidden}
 .stop.open .more{grid-template-rows:1fr}
-.lesson{margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--sun) 12%,transparent);color:var(--ink)}
+.lesson{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--bg2);border-left:3px solid var(--grey);color:var(--ink)}
 @media(max-width:760px){.road::before,.road .fillr{left:14px}.stop,.stop:nth-child(odd){width:auto;margin-left:44px}.stop:nth-child(odd)::after,.stop:nth-child(even)::after{left:-41px;right:auto}}
 </style>
 <section class="band" id="journey">
@@ -136,32 +136,32 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
 </section>
 
 <style>
-#mission{background:var(--hero);color:var(--mist)}
-#mission .lede{color:#c3d3c6}
+#mission{background:var(--bg2);color:var(--mist)}
+#mission .lede{color:var(--mute)}
 .mgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:44px;align-items:start}
-.stat{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:24px;padding:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
 .stat h3{margin-bottom:22px}
 .row{margin-bottom:22px}
 .row .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
-.row .lab b{font:900 clamp(30px,4vw,44px) Archivo,sans-serif;color:var(--sun);white-space:nowrap}
-.track{height:18px;border-radius:99px;background:#ffffff14;overflow:hidden}
-.track i{display:block;height:100%;width:0;border-radius:99px;background:var(--sun);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
-.track.r i{background:#8fc79a}
-.src{font-size:14px;color:#a9bcae;margin:0}
+.row .lab b{font:900 clamp(30px,4vw,44px) Archivo,sans-serif;color:var(--grey-hi);white-space:nowrap}
+.track{height:18px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:var(--grey-hi);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.track.r i{background:var(--grey)}
+.src{font-size:14px;color:var(--grey);margin:0}
 .chal{display:grid;gap:12px}
-.chal button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:1px solid #ffffff26;border-radius:18px;padding:18px 20px;min-height:44px;transition:background .3s,border-color .3s}
+.chal button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-height:44px;transition:background .3s,border-color .3s}
 .chal button:hover{background:#ffffff0d}
-.chal button[aria-pressed=true]{background:#ff7a451f;border-color:var(--sun)}
+.chal button[aria-pressed=true]{background:var(--card);border-color:var(--blue)}
 .chal .q{font-weight:600;display:flex;justify-content:space-between;gap:12px}
-.chal .q::after{content:"+";font:800 22px Archivo,sans-serif;line-height:1;color:var(--sun)}
+.chal .q::after{content:"+";font:800 22px Archivo,sans-serif;line-height:1;color:var(--blue)}
 .chal [aria-pressed=true] .q::after{content:"–"}
-.chal .a{display:none;color:#c3d3c6;margin-top:8px}
+.chal .a{display:none;color:var(--mute);margin-top:8px}
 .chal [aria-pressed=true] .a{display:block}
-.letter{margin-top:clamp(40px,6vw,80px);border-top:1px solid #ffffff26;padding-top:clamp(32px,5vw,56px)}
+.letter{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);padding-top:clamp(32px,5vw,56px)}
 .letter blockquote{margin:0;font:800 clamp(24px,3.6vw,40px)/1.2 Archivo,sans-serif;max-width:28ch;min-height:4.8em}
-.letter blockquote .cur{display:inline-block;width:.08em;height:.9em;background:var(--sun);vertical-align:-.1em;margin-left:4px;animation:blink 1s steps(1) infinite}
+.letter blockquote .cur{display:inline-block;width:.08em;height:.9em;background:var(--grey-hi);vertical-align:-.1em;margin-left:4px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.letter cite{display:block;margin-top:16px;font-style:normal;color:#a9bcae}
+.letter cite{display:block;margin-top:16px;font-style:normal;color:var(--grey)}
 @media(max-width:800px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="mission">
@@ -185,7 +185,7 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
       </div>
     </div>
     <div class="letter reveal" id="letter">
-      <p style="color:#a9bcae;margin-bottom:12px">A note from my 2031 self</p>
+      <p style="color:var(--grey);margin-bottom:12px">A note from my 2031 self</p>
       <blockquote id="type" aria-label="It is easy to get swept up in the randomness of corporate tech opportunities, but always remember, your Ikigai lies in empowering your community."><span id="typed"></span><span class="cur"></span></blockquote>
       <cite>— Njoroge, five years from now</cite>
     </div>
@@ -195,18 +195,18 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
 <style>
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
 .chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--edge)}.chip[aria-pressed=true]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
 .note{font-size:14px;color:var(--mute);margin:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s ease,box-shadow .25s;transform-style:preserve-3d}
-.card:hover{box-shadow:0 30px 50px -30px #0f2a1c88}
-.thumb{height:150px;display:grid;place-items:center;font:900 54px Archivo,sans-serif;color:#ffffffd9}
+.card:hover{box-shadow:0 30px 50px -24px #000;border-color:var(--edge)}
+.thumb{height:150px;display:grid;place-items:center;font:900 54px Archivo,sans-serif;color:var(--grey-hi);border-bottom:1px solid var(--line)}
 .card .body{padding:20px 22px 24px}
-.card .tag{font-size:14px;font-weight:600;color:var(--leaf)}
+.card .tag{font-size:14px;font-weight:600;color:var(--grey)}
 .card h3{margin:6px 0 8px}
 .card p{color:var(--mute);margin:0}
 .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
-.stack span{font-size:13px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--leaf) 14%,transparent)}
+.stack span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
 .empty{padding:40px;text-align:center;border:2px dashed var(--line);border-radius:22px;color:var(--mute)}
 </style>
 <section class="band" id="projects">
@@ -220,18 +220,18 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
 </section>
 
 <style>
-#skills{background:color-mix(in srgb,var(--leaf) 9%,var(--bg))}
+#skills{background:var(--bg2)}
 .sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
 .cloud{display:flex;flex-wrap:wrap;gap:10px}
 .sk{min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Instrument Sans",sans-serif;cursor:pointer;transition:transform .2s,border-color .2s}
-.sk:hover{transform:translateY(-3px);border-color:var(--leaf)}
-.sk[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1a0d06}
+.sk:hover{transform:translateY(-3px);border-color:var(--edge)}
+.sk[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
 .detail{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
-.detail .g{font-weight:600;color:var(--leaf);font-size:15px}
+.detail .g{font-weight:600;color:var(--grey);font-size:15px}
 .detail h3{margin:6px 0 10px}
 .lvl{display:flex;gap:6px;margin-top:16px}
 .lvl i{flex:1;height:8px;border-radius:9px;background:var(--line)}
-.lvl i.on{background:var(--sun)}
+.lvl i.on{background:var(--grey-hi)}
 @media(max-width:800px){.sgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static}}
 </style>
 <section class="band" id="skills">
@@ -250,40 +250,45 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
 form{display:grid;gap:14px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,textarea{font:16px "Instrument Sans",sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid #ffffff33;background:#ffffff0d;color:var(--mist)}
+input,textarea{font:16px "Instrument Sans",sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--mist)}
+input:focus,textarea:focus{border-color:var(--edge)}
 textarea{min-height:140px;resize:vertical}
 form .btn{justify-self:start;cursor:pointer;font:600 16px "Instrument Sans",sans-serif}
-.msg{min-height:1.6em;color:#ffcfb5;margin:0}
+.msg{min-height:1.6em;color:var(--blue);margin:0}
 .ways{display:grid;gap:12px}
-.way{padding:18px 20px;border:1px solid #ffffff26;border-radius:18px}
-.way span{display:block;font-size:14px;color:#a9bcae}
-footer{background:var(--hero);color:#a9bcae;padding:24px max(5vw,16px) 36px;border-top:1px solid #ffffff1a;font-size:14px}
+.way{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;overflow-wrap:anywhere;transition:border-color .2s,transform .2s}
+a.way:hover{border-color:var(--edge);transform:translateY(-2px)}
+a.way b{color:var(--blue);font-weight:600}
+.way span{display:block;font-size:14px;color:var(--grey)}
+footer{background:var(--hero);color:var(--grey);padding:24px max(5vw,16px) 36px;border-top:1px solid var(--line);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fl{display:flex;gap:18px;flex-wrap:wrap}.fl a{text-decoration:none;color:var(--mute)}.fl a:hover{color:var(--blue)}
 @media(max-width:800px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="last">
 <section class="band" id="contact">
   <div class="wrap">
     <h2 class="reveal">Let’s travel together</h2>
-    <p class="lede reveal" style="color:#c3d3c6">Partners, NGOs, mentors and fellow builders who care about digital inclusion — I would love to hear from you.</p>
+    <p class="lede reveal" style="color:var(--mute)">Partners, NGOs, mentors and fellow builders who care about digital inclusion — I would love to hear from you.</p>
     <div class="cgrid">
       <form id="form" class="reveal">
         <label>Your name<input id="fname" name="name" autocomplete="name" required></label>
         <label>Email<input id="femail" name="email" type="email" autocomplete="email" required></label>
         <label>Message<textarea id="fmsg" name="message" required></textarea></label>
-        <button class="btn fill" type="submit">Send message</button>
+        <div class="cta" style="margin-top:4px"><button class="btn fill" type="submit">Send by email</button><a class="btn" href="https://wa.me/254790873712" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
         <p class="msg" id="msg" role="status"></p>
       </form>
       <div class="ways reveal">
-        <div class="way"><span>Email</span>Add your email address</div>
-        <div class="way"><span>LinkedIn</span>Add your LinkedIn link</div>
-        <div class="way"><span>GitHub</span>Add your GitHub link</div>
+        <a class="way" href="mailto:jmuroki712@gmail.com"><span>Email</span><b>jmuroki712@gmail.com</b></a>
+        <a class="way" href="https://wa.me/254790873712" target="_blank" rel="noopener"><span>WhatsApp</span><b>+254 790 873 712</b></a>
+        <a class="way" href="https://www.linkedin.com/in/john-njoroge-517b9b341" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/john-njoroge-517b9b341</b></a>
+        <a class="way" href="https://github.com/njoroge712" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/njoroge712</b></a>
         <div class="way"><span>Based in</span>Kigali, Rwanda · from Kinangop, Kenya</div>
       </div>
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span>© <span id="yr"></span> Njoroge</span><span>Always on the go.</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> John Njoroge</span><span class="fl"><a href="https://github.com/njoroge712" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/john-njoroge-517b9b341" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:jmuroki712@gmail.com">Email</a></span></div></footer>
 </div>
 </main>
 
@@ -296,9 +301,9 @@ $('#yr').textContent=new Date().getFullYear();
 
 /* ===== Edit your projects here ===== */
 const PROJECTS=[
-  {title:'Kinangop Digital Hub',type:'Mission',blurb:'Concept for a solar-powered community learning centre teaching digital literacy to young people in Kinangop.',stack:['Research','Community','Solar'],color:'#2c5a37',mark:'KD'},
-  {title:'Personal mission video',type:'ALU',blurb:'A short film on growing up with little exposure to technology, and why I want to change that.',stack:['Storytelling','Video'],color:'#c9764d',mark:'MV'},
-  {title:'This portfolio',type:'Code',blurb:'An interactive site that tells my story as a journey across the highlands.',stack:['HTML','CSS','JavaScript'],color:'#0f2a1c',mark:'</>'}
+  {title:'Kinangop Digital Hub',type:'Mission',blurb:'Concept for a solar-powered community learning centre teaching digital literacy to young people in Kinangop.',stack:['Research','Community','Solar'],color:'#1b1c1f',mark:'KD'},
+  {title:'Personal mission video',type:'ALU',blurb:'A short film on growing up with little exposure to technology, and why I want to change that.',stack:['Storytelling','Video'],color:'#24262a',mark:'MV'},
+  {title:'This portfolio',type:'Code',blurb:'An interactive site that tells my story as a journey across the highlands.',stack:['HTML','CSS','JavaScript'],color:'#111214',mark:'</>'}
 ];
 /* ===== Edit your skills here (level 1–5) ===== */
 const SKILLS=[
@@ -413,7 +418,13 @@ if(still){
   if(location.hash)go(location.hash.slice(1));
   cur=scrollY;render(cur);
   addEventListener('scroll',kick,{passive:true});
-  let rq=0;const remeasure=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;panels.forEach(dropBands);measure();render(cur);kick()})};
+  let rq=0;const remeasure=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;
+    // keep the visitor's place: remember where they are relative to the current panel's start
+    const y=scrollY;let k=0;panels.forEach((o,i)=>{if(y>=(i?o.ss:0))k=i});
+    const base=o=>panels.indexOf(o)?o.ss:0,dy=y-base(panels[k]),dc=cur-base(panels[k]);
+    panels.forEach(dropBands);measure();
+    const ny=base(panels[k])+dy;if(Math.abs(ny-y)>.5)scrollTo(0,ny);
+    cur=base(panels[k])+dc;render(cur);kick()})};
   addEventListener('resize',remeasure);
   const ro=new ResizeObserver(remeasure);panels.forEach(o=>ro.observe(o.inner));
   /* in-page links jump to the right panel; the glide animates the trip */
@@ -470,9 +481,12 @@ cloud.innerHTML=SKILLS.map((s,i)=>`<button class="sk" data-i="${i}" aria-pressed
 cloud.addEventListener('click',e=>{const b=e.target.closest('.sk');if(b)showS(+b.dataset.i)});
 showS(0);
 
-/* contact (no backend yet) */
+/* contact: hand the message to the visitor's email app */
 $('#form').addEventListener('submit',e=>{e.preventDefault();
-  $('#msg').textContent=`Thanks, ${$('#fname').value.trim()||'friend'} — this form isn’t connected to an inbox yet, so please use the email beside it.`;
+  const n=$('#fname').value.trim(),m=$('#fmsg').value.trim(),from=$('#femail').value.trim();
+  const body=`${m}\n\n— ${n}${from?' ('+from+')':''}`;
+  location.href=`mailto:jmuroki712@gmail.com?subject=${encodeURIComponent('Portfolio message from '+(n||'a visitor'))}&body=${encodeURIComponent(body)}`;
+  $('#msg').textContent=`Thanks, ${n||'friend'} — your email app should open with the message ready to send. If it doesn’t, write to jmuroki712@gmail.com.`;
 });
 }
 </script>
