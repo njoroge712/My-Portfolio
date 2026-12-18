@@ -4,65 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0a0b">
-<title>Njoroge — Portfolio</title>
+<title>Njoroge's Portfolio</title>
 <meta name="claude:search" content="A personal portfolio website for Njoroge, a student at African Leadership University, told as a journey from Kiambu to Kinangop to Kigali. Opens on a full-screen photo of Njoroge; scrolling slides each section in sideways as fanned strips over a darkening previous panel, panoramic-style. Visitors open journey stops, explore a mission to bridge the rural digital divide, and browse filterable project and skill sections. Black backgrounds with grey edges and light-blue buttons, and scroll-drawn route lines; a traveller-themed personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: warm, confident, personal — a young traveller's story told with pride.
-   IDEA: a hand-drawn route map across the Kenyan highlands; Njoroge = the traveller.
-   PICTURE: Njoroge's own photo opens the trip; sections arrive like panels of a panorama.
-   COLOUR and TYPE: black for backgrounds and shadows, grey for edges and accents, light blue for buttons; Archivo 800/900 titles + Instrument Sans.
-   LAYOUT: full-bleed hero scene, then a single vertical road the sections hang from, ending at the 2031 horizon. */
-:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#111214;--hero:#050506;--card:#16171a;--ink:#eef1f4;--mist:#eef1f4;--mute:#a3a8b0;--line:#33363b;--edge:#4a4e55;--grey:#9aa0a8;--grey-hi:#d3d7dc;--blue:#9fd8ff;--blue-ink:#04121b}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.02em}
-h3{font-size:22px;font-weight:800}
-p{margin:0 0 1em;max-width:66ch}
-a{color:inherit}
-.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mute);font-size:18px;margin-top:14px}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-/* Panoramic scroll: each section is a full-screen panel that slides in from the right
-   as four fanned strips, while the panel underneath darkens. Turned on by JS (html.pano). */
-html.pano{scroll-behavior:auto;scrollbar-gutter:stable}
-html.pano,html.pano body{overscroll-behavior:none}
-html.pano #pano{position:fixed;inset:0;overflow:hidden}
-.panel{position:absolute;inset:0;overflow:hidden;background:var(--bg);will-change:transform}
-.panel+.panel{box-shadow:-30px 0 60px -10px #000;border-left:1px solid var(--edge)}
-.panel>.inner{min-height:100svh;will-change:transform}
-.bands{position:absolute;inset:0;pointer-events:none;z-index:3}
-.bnd{position:absolute;left:0;width:100%;height:25%;overflow:hidden;will-change:transform;background:var(--bg)}
-.slice{position:absolute;left:0;width:100%;height:400%}
-.slice>*{min-height:100svh}
-html.pano .detail{position:static}
-html.pano .inner.band,html.pano .inner>.band:first-child{padding-top:max(clamp(48px,7vw,110px),104px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
-</style>
+<link rel="stylesheet" href="Styles/base.css">
+<link rel="stylesheet" href="Styles/panorama.css">
+<link rel="stylesheet" href="Styles/nav.css">
+<link rel="stylesheet" href="Styles/hero.css">
+<link rel="stylesheet" href="Styles/journey.css">
+<link rel="stylesheet" href="Styles/mission.css">
+<link rel="stylesheet" href="Styles/projects.css">
+<link rel="stylesheet" href="Styles/skills.css">
+<link rel="stylesheet" href="Styles/contact.css">
 </head>
 <body>
 
-<style>
-.bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grey-hi);z-index:60}
-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px);color:var(--mist);transition:background .3s,box-shadow .3s}
-.logo{font:900 20px Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--edge);box-shadow:0 4px 14px #000a;flex:none}
-.logo{text-shadow:0 1px 10px #000}
-/* after the landing screen: a soft translucent band so text scrolling underneath doesn't clash */
-nav{border-bottom:1px solid transparent;transition:background .3s,border-color .3s,backdrop-filter .3s}
-nav.solid{background:linear-gradient(180deg,#0a0a0b99,#0a0a0b40);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:#ffffff1f}
-.links{display:flex;gap:2px;flex-wrap:wrap}
-.links a{text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:500;font-size:15px;opacity:.85}
-.links a:hover{opacity:1;background:#ffffff14}.links a.on{opacity:1;background:var(--blue);color:var(--blue-ink)}
-.menu{display:none;background:none;border:1px solid var(--edge);color:inherit;border-radius:99px;min-height:44px;padding:0 16px;font:inherit;cursor:pointer}
-@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;background:var(--hero);border-radius:16px;padding:8px;border:1px solid var(--line);box-shadow:0 20px 40px #000}.links.open{display:flex}.links a{padding:14px}}
-</style>
 <div class="bar" id="bar"></div>
 <nav id="nav">
   <a class="logo" href="#top"><img src="assets/avatar.jpg" alt="" width="36" height="36">John M. Njoroge</a>
@@ -73,54 +30,16 @@ nav.solid{background:linear-gradient(180deg,#0a0a0b99,#0a0a0b40);-webkit-backdro
 </nav>
 
 <main id="pano">
-<style>
-.hero{position:relative;min-height:100svh;background:var(--hero);color:var(--mist);overflow:hidden;display:grid;align-items:end}
-.photo{position:absolute;inset:0;overflow:hidden;animation:heroIn 1.8s cubic-bezier(.22,1,.36,1) both}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:45% 28%;transform:scale(1.06);transition:transform .8s cubic-bezier(.2,.7,.2,1);display:block}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#00000080 0%,#00000000 28%,#00000026 52%,#000000f2 100%),linear-gradient(90deg,#00000099 0%,#00000000 55%)}
-@keyframes heroIn{from{opacity:0;transform:scale(1.14)}}
-.hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(48px,9vh,110px);max-width:1240px;margin:0 auto;width:100%}
-.hcopy small{display:inline-flex;gap:8px;align-items:center;font-size:15px;background:#000000b3;border:1px solid var(--edge);padding:6px 14px;border-radius:99px;margin-bottom:18px}
-.hero h1{font-size:clamp(52px,11vw,148px);font-weight:900;letter-spacing:-.04em;text-shadow:0 4px 30px #000}
-.hero h1 span{color:var(--grey)}
-.hero p{font-size:clamp(17px,2vw,21px);max-width:44ch;margin-top:18px;text-shadow:0 2px 14px #000}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;transition:transform .2s,background .2s}
-.btn{color:var(--blue)}.btn.fill{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}.btn.fill:hover{box-shadow:0 10px 30px -10px #9fd8ff80}
-.btn:hover{transform:translateY(-2px)}
-.scroll-hint{position:absolute;right:max(5vw,16px);bottom:36px;z-index:2;font-size:14px;opacity:.75;writing-mode:vertical-rl;letter-spacing:.05em}
-@media(max-width:600px){.scroll-hint{display:none}}
-</style>
 <header class="hero" id="top">
   <div class="photo"><img id="heroimg" src="assets/hero.jpg" alt="Njoroge in a grey shirt and patterned tie, seated in front of a hand-lettered map of Africa at African Leadership University" width="1450" height="816" fetchpriority="high"></div>
   <div class="hcopy">
-    <h1>Njoroge<span>.</span></h1>
+    <h1>Njoroge</h1>
     <p>In Kikuyu my name means <em>a traveller</em>. Born in Kiambu, raised in Kinangop, now building a future where rural Kenya is not left offline.</p>
     <div class="cta"><a class="btn fill" href="#journey">Walk the road</a><a class="btn" href="#projects">See my work</a></div>
   </div>
   <div class="scroll-hint">Scroll to travel ↓</div>
 </header>
 
-<style>
-#journey{background:var(--bg)}
-.road{position:relative;margin-top:56px;display:grid;gap:clamp(28px,5vw,64px)}
-.road::before,.road .fillr{content:"";position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:4px}
-.road::before{bottom:0;background:repeating-linear-gradient(var(--line) 0 10px,transparent 10px 20px)}
-.road .fillr{height:0;background:var(--grey-hi)}
-.stop{position:relative;width:calc(50% - 44px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 18px 40px -20px #000}
-.stop:nth-child(odd){margin-left:auto}
-.stop::after{content:"";position:absolute;top:30px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--edge)}
-.stop:nth-child(odd)::after{left:-54px}.stop:nth-child(even)::after{right:-54px}
-.stop.in::after{border-color:var(--grey-hi);background:var(--grey-hi)}
-.when{font-weight:600;color:var(--grey);font-size:15px;margin-bottom:6px}
-.stop p{margin:.6em 0 0;color:var(--mute)}
-.stop button{margin-top:12px;background:none;border:0;color:var(--blue);font:600 15px inherit;font-family:inherit;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
-.more>div{overflow:hidden}
-.stop.open .more{grid-template-rows:1fr}
-.lesson{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--bg2);border-left:3px solid var(--grey);color:var(--ink)}
-@media(max-width:760px){.road::before,.road .fillr{left:14px}.stop,.stop:nth-child(odd){width:auto;margin-left:44px}.stop:nth-child(odd)::after,.stop:nth-child(even)::after{left:-41px;right:auto}}
-</style>
 <section class="band" id="journey">
   <div class="wrap">
     <h2 class="reveal">The road so far</h2>
@@ -137,35 +56,6 @@ nav.solid{background:linear-gradient(180deg,#0a0a0b99,#0a0a0b40);-webkit-backdro
   </div>
 </section>
 
-<style>
-#mission{background:var(--bg2);color:var(--mist)}
-#mission .lede{color:var(--mute)}
-.mgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:44px;align-items:start}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
-.stat h3{margin-bottom:22px}
-.row{margin-bottom:22px}
-.row .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
-.row .lab b{font:900 clamp(30px,4vw,44px) Archivo,sans-serif;color:var(--grey-hi);white-space:nowrap}
-.track{height:18px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
-.track i{display:block;height:100%;width:0;border-radius:99px;background:var(--grey-hi);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
-.track.r i{background:var(--grey)}
-.src{font-size:14px;color:var(--grey);margin:0}
-.chal{display:grid;gap:12px}
-.chal button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-height:44px;transition:background .3s,border-color .3s}
-.chal button:hover{background:#ffffff0d}
-.chal button[aria-pressed=true]{background:var(--card);border-color:var(--blue)}
-.chal .q{font-weight:600;display:flex;justify-content:space-between;gap:12px}
-.chal .q::after{content:"+";font:800 22px Archivo,sans-serif;line-height:1;color:var(--blue)}
-.chal [aria-pressed=true] .q::after{content:"–"}
-.chal .a{display:none;color:var(--mute);margin-top:8px}
-.chal [aria-pressed=true] .a{display:block}
-.letter{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);padding-top:clamp(32px,5vw,56px)}
-.letter blockquote{margin:0;font:800 clamp(24px,3.6vw,40px)/1.2 Archivo,sans-serif;max-width:28ch;min-height:4.8em}
-.letter blockquote .cur{display:inline-block;width:.08em;height:.9em;background:var(--grey-hi);vertical-align:-.1em;margin-left:4px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.letter cite{display:block;margin-top:16px;font-style:normal;color:var(--grey)}
-@media(max-width:800px){.mgrid{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band" id="mission">
   <div class="wrap">
     <h2 class="reveal">Bridging the digital gap in rural Kenya</h2>
@@ -178,7 +68,7 @@ nav.solid{background:linear-gradient(180deg,#0a0a0b99,#0a0a0b40);-webkit-backdro
         <p class="src">Source: Dr Cosmas, “Connectivity for Everyone is Key to Africa’s Growth and Prosperity”.</p>
       </div>
       <div class="reveal">
-        <h3 style="margin-bottom:16px">Obstacles I expect, and my plan</h3>
+        <h3 class="plan-title">Obstacles I expect, and my plan</h3>
         <div class="chal" id="chal">
           <button aria-pressed="false"><div class="q">Unreliable electricity</div><div class="a">Power learning centres with alternative energy such as solar panels.</div></button>
           <button aria-pressed="false"><div class="q">High cost of tech infrastructure</div><div class="a">Partner with NGOs that share the vision of digital inclusion.</div></button>
@@ -187,97 +77,45 @@ nav.solid{background:linear-gradient(180deg,#0a0a0b99,#0a0a0b40);-webkit-backdro
       </div>
     </div>
     <div class="letter reveal" id="letter">
-      <p style="color:var(--grey);margin-bottom:12px">A note from my 2031 self</p>
+      <p class="from">A note from my 2031 self</p>
       <blockquote id="type" aria-label="It is easy to get swept up in the randomness of corporate tech opportunities, but always remember, your Ikigai lies in empowering your community."><span id="typed"></span><span class="cur"></span></blockquote>
       <cite>— Njoroge, five years from now</cite>
     </div>
   </div>
 </section>
 
-<style>
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
-.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
-.chip:hover{border-color:var(--edge)}.chip[aria-pressed=true]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
-.note{font-size:14px;color:var(--mute);margin:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s ease,box-shadow .25s;transform-style:preserve-3d}
-.card:hover{box-shadow:0 30px 50px -24px #000;border-color:var(--edge)}
-.thumb{height:150px;display:grid;place-items:center;font:900 54px Archivo,sans-serif;color:var(--grey-hi);border-bottom:1px solid var(--line)}
-.card .body{padding:20px 22px 24px}
-.card .tag{font-size:14px;font-weight:600;color:var(--grey)}
-.card h3{margin:6px 0 8px}
-.card p{color:var(--mute);margin:0}
-.stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
-.stack span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
-.empty{padding:40px;text-align:center;border:2px dashed var(--line);border-radius:22px;color:var(--mute)}
-</style>
 <section class="band" id="projects">
   <div class="wrap">
     <h2 class="reveal">Projects</h2>
     <p class="lede reveal">Things I have built and am building on the road.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="cards" id="cards"></div>
-    <p class="note" style="margin-top:16px">Placeholder cards — replace with your real projects.</p>
+    <p class="note">Placeholder cards — replace with your real projects.</p>
   </div>
 </section>
 
-<style>
-#skills{background:var(--bg2)}
-.sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
-.cloud{display:flex;flex-wrap:wrap;gap:10px}
-.sk{min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Instrument Sans",sans-serif;cursor:pointer;transition:transform .2s,border-color .2s}
-.sk:hover{transform:translateY(-3px);border-color:var(--edge)}
-.sk[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
-.detail{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
-.detail .g{font-weight:600;color:var(--grey);font-size:15px}
-.detail h3{margin:6px 0 10px}
-.lvl{display:flex;gap:6px;margin-top:16px}
-.lvl i{flex:1;height:8px;border-radius:9px;background:var(--line)}
-.lvl i.on{background:var(--grey-hi)}
-@media(max-width:800px){.sgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static}}
-</style>
 <section class="band" id="skills">
   <div class="wrap">
     <h2 class="reveal">Skills</h2>
     <p class="lede reveal">Tap a skill to see where I use it.</p>
     <div class="sgrid">
-      <div><div class="cloud" id="cloud"></div><p class="note" style="margin-top:16px">Sample skills — swap in your own.</p></div>
+      <div><div class="cloud" id="cloud"></div><p class="note">Sample skills — swap in your own.</p></div>
       <aside class="detail" id="detail" aria-live="polite"></aside>
     </div>
   </div>
 </section>
 
-<style>
-#contact{background:var(--hero);color:var(--mist)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,textarea{font:16px "Instrument Sans",sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--mist)}
-input:focus,textarea:focus{border-color:var(--edge)}
-textarea{min-height:140px;resize:vertical}
-form .btn{justify-self:start;cursor:pointer;font:600 16px "Instrument Sans",sans-serif}
-.msg{min-height:1.6em;color:var(--blue);margin:0}
-.ways{display:grid;gap:12px}
-.way{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;overflow-wrap:anywhere;transition:border-color .2s,transform .2s}
-a.way:hover{border-color:var(--edge);transform:translateY(-2px)}
-a.way b{color:var(--blue);font-weight:600}
-.way span{display:block;font-size:14px;color:var(--grey)}
-footer{background:var(--hero);color:var(--grey);padding:24px max(5vw,16px) 36px;border-top:1px solid var(--line);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.fl{display:flex;gap:18px;flex-wrap:wrap}.fl a{text-decoration:none;color:var(--mute)}.fl a:hover{color:var(--blue)}
-@media(max-width:800px){.cgrid{grid-template-columns:minmax(0,1fr)}}
-</style>
 <div class="last">
 <section class="band" id="contact">
   <div class="wrap">
     <h2 class="reveal">Let’s travel together</h2>
-    <p class="lede reveal" style="color:var(--mute)">Partners, NGOs, mentors and fellow builders who care about digital inclusion — I would love to hear from you.</p>
+    <p class="lede reveal">Partners, NGOs, mentors and fellow builders who care about digital inclusion — I would love to hear from you.</p>
     <div class="cgrid">
       <form id="form" class="reveal">
         <label>Your name<input id="fname" name="name" autocomplete="name" required></label>
         <label>Email<input id="femail" name="email" type="email" autocomplete="email" required></label>
         <label>Message<textarea id="fmsg" name="message" required></textarea></label>
-        <div class="cta" style="margin-top:4px"><button class="btn fill" type="submit">Send by email</button><a class="btn" href="https://wa.me/254790873712" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+        <div class="cta"><button class="btn fill" type="submit">Send by email</button><a class="btn" href="https://wa.me/254790873712" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
         <p class="msg" id="msg" role="status"></p>
       </form>
       <div class="ways reveal">
@@ -294,203 +132,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 </main>
 
-<script>
-{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#yr').textContent=new Date().getFullYear();
-
-/* ===== Edit your projects here ===== */
-const PROJECTS=[
-  {title:'Kinangop Digital Hub',type:'Mission',blurb:'Concept for a solar-powered community learning centre teaching digital literacy to young people in Kinangop.',stack:['Research','Community','Solar'],color:'#1b1c1f',mark:'KD'},
-  {title:'Personal mission video',type:'ALU',blurb:'A short film on growing up with little exposure to technology, and why I want to change that.',stack:['Storytelling','Video'],color:'#24262a',mark:'MV'},
-  {title:'This portfolio',type:'Code',blurb:'An interactive site that tells my story as a journey across the highlands.',stack:['HTML','CSS','JavaScript'],color:'#111214',mark:'</>'}
-];
-/* ===== Edit your skills here (level 1–5) ===== */
-const SKILLS=[
-  {name:'Reflective thinking',group:'Leadership',level:4,note:'Turning past decisions into lessons, sharpened through ALU’s Reflective Thinking class.'},
-  {name:'Decision making',group:'Leadership',level:4,note:'Weighing consequences before acting, small choices included.'},
-  {name:'Community engagement',group:'Leadership',level:3,note:'Rooted in my Kinangop upbringing and my digital-inclusion mission.'},
-  {name:'Storytelling',group:'Communication',level:4,note:'Personal essays and my mission video.'},
-  {name:'HTML & CSS',group:'Tech',level:2,note:'Building web pages, including this one.'},
-  {name:'JavaScript',group:'Tech',level:2,note:'Adding interactivity to the web.'},
-  {name:'Cross-cultural teamwork',group:'Communication',level:4,note:'Working with peers from across Africa at ALU.'}
-];
-
-/* nav + progress */
-const nav=$('#nav'),bar=$('#bar'),menu=$('#menu'),links=$('#links');
-menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
-
-/* hero: photo follows the pointer a little */
-const himg=$('#heroimg');
-if(!still){
-  $('.hero').addEventListener('pointermove',e=>{
-    const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    himg.style.transform=`scale(1.08) translate(${-x*16}px,${-y*10}px)`;
-  });
-}
-
-/* shared scroll UI: progress bar, solid nav, journey route fill, active link */
-const fillr=$('#fillr'),jr=$('#road');
-const ui=(pos,max,curId)=>{
-  bar.style.width=(max>0?Math.min(1,pos/max)*100:0)+'%';
-  nav.classList.toggle('solid',pos>40);
-  const r=jr.getBoundingClientRect(),p=(innerHeight*.6-r.top)/r.height;
-  fillr.style.height=Math.max(0,Math.min(1,p))*100+'%';
-  for(const a of $$('.links a'))a.classList.toggle('on',a.getAttribute('href')==='#'+curId);
-};
-
-/* ===== Panoramic scroll engine (modelled on the Panoramic Framer template) =====
-   Vertical scroll drives the story sideways: each next section slides in from the right,
-   cut into four strips that fan out and lock together as it arrives, while the section
-   it covers darkens. Sections taller than the screen scroll up inside their panel first. */
-const DESKTOP={OFF:[0,700,1400,1050],SLIDE:1.2,SMOOTH:.04};  // strip spread px · scroll per slide (screens) · glide
-const PHONE  ={OFF:[0,200,400,300], SLIDE:.6, SMOOTH:.06};
-const DARKEN=.8, BANDS=4;
-const pano=$('#pano'),root=document.documentElement;
-const clamp=v=>v<0?0:v>1?1:v;
-let panels=[],cfg=DESKTOP,vh=0,cw=0,S=0,total=0,cur=0,raf=0,spacer=null;
-
-const idOf=o=>o.inner.id||(o.inner.querySelector('section[id]')||{}).id||'';
-const measure=()=>{
-  vh=innerHeight;cw=root.clientWidth;cfg=cw>=810?DESKTOP:PHONE;S=cfg.SLIDE*vh;
-  let t=0;
-  panels.forEach((o,i)=>{if(i){o.ss=t;t+=S}o.ds=t;o.dw=Math.max(0,o.inner.offsetHeight-vh);t+=o.dw});
-  total=t;spacer.style.height=(total+vh)+'px';
-};
-const dropBands=o=>{if(o.bands){o.bands.remove();o.bands=null}o.inner.style.visibility=''};
-const makeBands=o=>{
-  // everything in the first screen of the incoming panel is already "revealed" — the strips are the reveal
-  const top=o.inner.getBoundingClientRect().top;
-  o.inner.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top-top<vh)el.classList.add('in')});
-  const layer=document.createElement('div');layer.className='bands';layer.inert=true;layer.setAttribute('aria-hidden','true');
-  o.bandEls=[];
-  for(let b=0;b<BANDS;b++){
-    const bnd=document.createElement('div');bnd.className='bnd';bnd.style.top=b*100/BANDS+'%';
-    const sl=document.createElement('div');sl.className='slice';sl.style.top=-b*100+'%';
-    const c=o.inner.cloneNode(true);c.style.transform='';c.style.visibility='';  // ids kept so #section styles apply; copy is inert and temporary
-    c.querySelectorAll('.reveal').forEach(n=>n.classList.add('in'));
-    sl.appendChild(c);bnd.appendChild(sl);layer.appendChild(bnd);o.bandEls.push(bnd);
-  }
-  o.p.appendChild(layer);o.bands=layer;
-};
-const render=pos=>{
-  let curI=0;
-  panels.forEach((o,i)=>{
-    const lp=i?clamp((pos-o.ss)/S):1, x=(1-lp)*cw;
-    o.p.style.transform=x>.5?`translate3d(${x}px,0,0)`:'';
-    const y=Math.min(Math.max(pos-o.ds,0),o.dw);
-    o.inner.style.transform=y?`translate3d(0,${-y}px,0)`:'';
-    if(i&&lp>0&&lp<1){
-      if(!o.bands)makeBands(o);
-      o.inner.style.visibility='hidden';
-      const amt=clamp(x/cw);
-      o.bandEls.forEach((b,k)=>b.style.transform=`translate3d(${(cfg.OFF[k]||0)*amt}px,0,0)`);
-    }else if(o.bands)dropBands(o);
-    const nx=panels[i+1],k=nx?clamp((pos-nx.ss)/S):0;
-    o.p.style.filter=k>0?`brightness(${1-DARKEN*k})`:'';
-    const gone=lp===0||k===1;if(o.p.inert!==gone)o.p.inert=gone;
-    if(!i||pos>=o.ss+S*.5)curI=i;
-  });
-  ui(pos,total,idOf(panels[curI]));
-};
-const loop=()=>{
-  const target=scrollY;cur+=(target-cur)*cfg.SMOOTH;
-  if(Math.abs(target-cur)<.08)cur=target;
-  render(cur);
-  raf=cur===target?0:requestAnimationFrame(loop);
-};
-const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-
-if(still){
-  /* reduced motion: a normal vertical page */
-  const onScroll=()=>{let id='';for(const s of $$('section[id]'))if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id;ui(scrollY,root.scrollHeight-innerHeight,id)};
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-}else{
-  root.classList.add('pano');
-  panels=[...pano.children].filter(e=>e.tagName!=='STYLE').map(inner=>{
-    const p=document.createElement('div');p.className='panel';inner.classList.add('inner');
-    pano.insertBefore(p,inner);p.appendChild(inner);return {p,inner,bands:null};
-  });
-  spacer=document.createElement('div');spacer.setAttribute('aria-hidden','true');document.body.appendChild(spacer);
-  measure();
-  const go=id=>{const i=panels.findIndex(o=>o.inner.id===id||o.inner.querySelector('#'+CSS.escape(id)));if(i<0)return false;scrollTo(0,panels[i].ds);kick();return true};
-  if(location.hash)go(location.hash.slice(1));
-  cur=scrollY;render(cur);
-  addEventListener('scroll',kick,{passive:true});
-  let rq=0;const remeasure=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;
-    // keep the visitor's place: remember where they are relative to the current panel's start
-    const y=scrollY;let k=0;panels.forEach((o,i)=>{if(y>=(i?o.ss:0))k=i});
-    const base=o=>panels.indexOf(o)?o.ss:0,dy=y-base(panels[k]),dc=cur-base(panels[k]);
-    panels.forEach(dropBands);measure();
-    const ny=base(panels[k])+dy;if(Math.abs(ny-y)>.5)scrollTo(0,ny);
-    cur=base(panels[k])+dc;render(cur);kick()})};
-  addEventListener('resize',remeasure);
-  const ro=new ResizeObserver(remeasure);panels.forEach(o=>ro.observe(o.inner));
-  /* in-page links jump to the right panel; the glide animates the trip */
-  document.addEventListener('click',e=>{
-    const a=e.target.closest('a[href^="#"]');if(!a)return;
-    const id=a.getAttribute('href').slice(1)||'top';
-    if(go(id)){e.preventDefault();history.replaceState(null,'','#'+id)}
-  });
-}
-
-$$('.stop button').forEach(b=>b.addEventListener('click',()=>{
-  const s=b.closest('.stop'),o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close the lesson':'Open the lesson';
-}));
-
-/* reveal on view */
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15});
-$$('.reveal').forEach(el=>io.observe(el));
-
-/* stats count-up */
-const statIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;statIO.disconnect();
-  $$('#stat .track i').forEach(i=>i.style.width=i.dataset.w+'%');
-  $$('#stat b').forEach(b=>{const n=+b.dataset.n,t0=performance.now(),d=still?0:1600;
-    const step=t=>{const k=d?Math.min(1,(t-t0)/d):1;b.textContent=Math.round(n*(1-(1-k)**3))+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
-},{threshold:.4});
-statIO.observe($('#stat'));
-
-$$('#chal button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
-
-/* typewriter letter */
-const quote=$('#type').getAttribute('aria-label'),typed=$('#typed');
-const typeIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;typeIO.disconnect();
-  if(still){typed.textContent='“'+quote+'”';return}
-  let i=0;const full='“'+quote+'”';const tick=()=>{typed.textContent=full.slice(0,++i);if(i<full.length)setTimeout(tick,full[i-1]===','?260:32)};tick();
-},{threshold:.5});
-typeIO.observe($('#letter'));
-
-/* projects */
-const types=['All',...new Set(PROJECTS.map(p=>p.type))];let pick='All';
-const filters=$('#filters'),cards=$('#cards');
-const drawF=()=>{filters.innerHTML=types.map(t=>`<button class="chip" aria-pressed="${t===pick}" data-t="${esc(t)}">${esc(t)}</button>`).join('')};
-const drawP=()=>{const list=PROJECTS.filter(p=>pick==='All'||p.type===pick);
-  cards.innerHTML=list.length?list.map(p=>`<article class="card"><div class="thumb" style="background:${esc(p.color)}">${esc(p.mark)}</div><div class="body"><div class="tag">${esc(p.type)}</div><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div></article>`).join(''):'<div class="empty">Projects are on the way.</div>';
-  if(!still)$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
-};
-filters.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pick=b.dataset.t;drawF();drawP()});
-drawF();drawP();
-
-/* skills */
-const cloud=$('#cloud'),detail=$('#detail');
-const showS=i=>{const s=SKILLS[i];
-  $$('.sk').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  detail.innerHTML=`<div class="g">${esc(s.group)}</div><h3>${esc(s.name)}</h3><p style="color:var(--mute);margin:0">${esc(s.note)}</p><div class="lvl" aria-label="Level ${s.level} of 5">${[1,2,3,4,5].map(n=>`<i class="${n<=s.level?'on':''}"></i>`).join('')}</div>`};
-cloud.innerHTML=SKILLS.map((s,i)=>`<button class="sk" data-i="${i}" aria-pressed="false">${esc(s.name)}</button>`).join('');
-cloud.addEventListener('click',e=>{const b=e.target.closest('.sk');if(b)showS(+b.dataset.i)});
-showS(0);
-
-/* contact: hand the message to the visitor's email app */
-$('#form').addEventListener('submit',e=>{e.preventDefault();
-  const n=$('#fname').value.trim(),m=$('#fmsg').value.trim(),from=$('#femail').value.trim();
-  const body=`${m}\n\n— ${n}${from?' ('+from+')':''}`;
-  location.href=`mailto:jmuroki712@gmail.com?subject=${encodeURIComponent('Portfolio message from '+(n||'a visitor'))}&body=${encodeURIComponent(body)}`;
-  $('#msg').textContent=`Thanks, ${n||'friend'} — your email app should open with the message ready to send. If it doesn’t, write to jmuroki712@gmail.com.`;
-});
-}
-</script>
+<script src="scripts/core.js"></script>
+<script src="scripts/data.js"></script>
+<script src="scripts/nav.js"></script>
+<script src="scripts/hero.js"></script>
+<script src="scripts/scroll.js"></script>
+<script src="scripts/journey.js"></script>
+<script src="scripts/reveal.js"></script>
+<script src="scripts/mission.js"></script>
+<script src="scripts/projects.js"></script>
+<script src="scripts/skills.js"></script>
+<script src="scripts/contact.js"></script>
 </body>
 </html>

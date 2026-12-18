@@ -1,0 +1,22 @@
+/* Contact: form, contact links, and footer */
+#contact{background:var(--hero);color:var(--mist)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:16px "Instrument Sans",sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--mist)}
+input:focus,textarea:focus{border-color:var(--edge)}
+textarea{min-height:140px;resize:vertical}
+form .cta{margin-top:4px}
+form .btn{justify-self:start;cursor:pointer;font:600 16px "Instrument Sans",sans-serif}
+.msg{min-height:1.6em;color:var(--blue);margin:0}
+.ways{display:grid;gap:12px}
+.way{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;overflow-wrap:anywhere;transition:border-color .2s,transform .2s}
+a.way:hover{border-color:var(--edge);transform:translateY(-2px)}
+a.way b{color:var(--blue);font-weight:600}
+.way span{display:block;font-size:14px;color:var(--grey)}
+@media(max-width:800px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:var(--hero);color:var(--grey);padding:24px max(5vw,16px) 36px;border-top:1px solid var(--line);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fl{display:flex;gap:18px;flex-wrap:wrap}.fl a{text-decoration:none;color:var(--mute)}.fl a:hover{color:var(--blue)}

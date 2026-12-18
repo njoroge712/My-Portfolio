@@ -1,0 +1,30 @@
+/* Mission: divide stats, obstacles accordion, letter from 2031 */
+#mission{background:var(--bg2);color:var(--mist)}
+#mission .lede{color:var(--mute)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:44px;align-items:start}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.stat h3{margin-bottom:22px}
+.row{margin-bottom:22px}
+.row .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.row .lab b{font:900 clamp(30px,4vw,44px) Archivo,sans-serif;color:var(--grey-hi);white-space:nowrap}
+.track{height:18px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:var(--grey-hi);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.track.r i{background:var(--grey)}
+.src{font-size:14px;color:var(--grey);margin:0}
+.plan-title{margin-bottom:16px}
+.chal{display:grid;gap:12px}
+.chal button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-height:44px;transition:background .3s,border-color .3s}
+.chal button:hover{background:#ffffff0d}
+.chal button[aria-pressed=true]{background:var(--card);border-color:var(--blue)}
+.chal .q{font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.chal .q::after{content:"+";font:800 22px Archivo,sans-serif;line-height:1;color:var(--blue)}
+.chal [aria-pressed=true] .q::after{content:"–"}
+.chal .a{display:none;color:var(--mute);margin-top:8px}
+.chal [aria-pressed=true] .a{display:block}
+.letter{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);padding-top:clamp(32px,5vw,56px)}
+.letter .from{color:var(--grey);margin-bottom:12px}
+.letter blockquote{margin:0;font:800 clamp(24px,3.6vw,40px)/1.2 Archivo,sans-serif;max-width:28ch;min-height:4.8em}
+.letter blockquote .cur{display:inline-block;width:.08em;height:.9em;background:var(--grey-hi);vertical-align:-.1em;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.letter cite{display:block;margin-top:16px;font-style:normal;color:var(--grey)}
+@media(max-width:800px){.mgrid{grid-template-columns:minmax(0,1fr)}}

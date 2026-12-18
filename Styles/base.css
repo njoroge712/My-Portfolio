@@ -1,0 +1,34 @@
+/* Base: design tokens, reset, typography, shared layout and components.
+   VOICE: warm, confident, personal — a young traveller's story told with pride.
+   IDEA: a hand-drawn route map across the Kenyan highlands; Njoroge = the traveller.
+   PICTURE: Njoroge's own photo opens the trip; sections arrive like panels of a panorama.
+   COLOUR and TYPE: black for backgrounds and shadows, grey for edges and accents, light blue for buttons; Archivo 800/900 titles + Instrument Sans.
+   LAYOUT: full-bleed hero scene, then a single vertical road the sections hang from, ending at the 2031 horizon. */
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#111214;--hero:#050506;--card:#16171a;--ink:#eef1f4;--mist:#eef1f4;--mute:#a3a8b0;--line:#33363b;--edge:#4a4e55;--grey:#9aa0a8;--grey-hi:#d3d7dc;--blue:#9fd8ff;--blue-ink:#04121b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:22px;font-weight:800}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* layout */
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:18px;margin-top:14px}
+.note{font-size:14px;color:var(--mute);margin:16px 0 0}
+
+/* scroll-in reveal (toggled by scripts/reveal.js) */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* buttons (hero + contact) */
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;transition:transform .2s,background .2s}
+.btn{color:var(--blue)}.btn.fill{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}.btn.fill:hover{box-shadow:0 10px 30px -10px #9fd8ff80}
+.btn:hover{transform:translateY(-2px)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}

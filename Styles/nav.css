@@ -1,0 +1,14 @@
+/* Navigation bar and scroll progress bar */
+.bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grey-hi);z-index:60}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px);color:var(--mist);transition:background .3s,box-shadow .3s}
+.logo{font:900 20px Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--edge);box-shadow:0 4px 14px #000a;flex:none}
+.logo{text-shadow:0 1px 10px #000}
+/* after the landing screen: a soft translucent band so text scrolling underneath doesn't clash */
+nav{border-bottom:1px solid transparent;transition:background .3s,border-color .3s,backdrop-filter .3s}
+nav.solid{background:linear-gradient(180deg,#0a0a0b99,#0a0a0b40);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:#ffffff1f}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:500;font-size:15px;opacity:.85}
+.links a:hover{opacity:1;background:#ffffff14}.links a.on{opacity:1;background:var(--blue);color:var(--blue-ink)}
+.menu{display:none;background:none;border:1px solid var(--edge);color:inherit;border-radius:99px;min-height:44px;padding:0 16px;font:inherit;cursor:pointer}
+@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;background:var(--hero);border-radius:16px;padding:8px;border:1px solid var(--line);box-shadow:0 20px 40px #000}.links.open{display:flex}.links a{padding:14px}}
