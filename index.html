@@ -51,9 +51,9 @@ html.pano .inner.band,html.pano .inner>.band:first-child{padding-top:max(clamp(4
 <style>
 .bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grey-hi);z-index:60}
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px);color:var(--mist);transition:background .3s,box-shadow .3s}
-nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .logo{font:900 20px Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.logo i{width:12px;height:12px;border-radius:50%;background:var(--grey-hi);box-shadow:0 0 0 4px #9aa0a833}
+.logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--edge);box-shadow:0 4px 14px #000a;flex:none}
+.logo{text-shadow:0 1px 10px #000}
 .links{display:flex;gap:2px;flex-wrap:wrap}
 .links a{text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:500;font-size:15px;opacity:.85}
 .links a:hover{opacity:1;background:#ffffff14}.links a.on{opacity:1;background:var(--blue);color:var(--blue-ink)}
@@ -62,7 +62,7 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
 </style>
 <div class="bar" id="bar"></div>
 <nav id="nav">
-  <a class="logo" href="#top"><i></i>Njoroge</a>
+  <a class="logo" href="#top"><img src="assets/avatar.jpg" alt="" width="36" height="36">John M. Njoroge</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
   <div class="links" id="links">
     <a href="#journey">Journey</a><a href="#mission">Mission</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
@@ -91,7 +91,6 @@ nav.solid{background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-fil
 <header class="hero" id="top">
   <div class="photo"><img id="heroimg" src="assets/hero.jpg" alt="Njoroge in a grey shirt and patterned tie, seated in front of a hand-lettered map of Africa at African Leadership University" width="1450" height="816" fetchpriority="high"></div>
   <div class="hcopy">
-    <small>African Leadership University · Kigali</small>
     <h1>Njoroge<span>.</span></h1>
     <p>In Kikuyu my name means <em>a traveller</em>. Born in Kiambu, raised in Kinangop, now building a future where rural Kenya is not left offline.</p>
     <div class="cta"><a class="btn fill" href="#journey">Walk the road</a><a class="btn" href="#projects">See my work</a></div>
