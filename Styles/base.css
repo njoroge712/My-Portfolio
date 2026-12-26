@@ -5,7 +5,8 @@
    COLOUR and TYPE: black for backgrounds and shadows, grey for edges and accents, light blue for buttons; Archivo 700/800 titles + Instrument Sans.
    LAYOUT: full-bleed hero scene, then a single vertical road the sections hang from, ending at the 2031 horizon.
    CONVENTIONS: every neutral is one cool family (OKLCH hue 250, the light blue's side of the wheel);
-   edges are translucent white hairlines, never solid grey; depth on dark = a lighter surface + hairline. */
+   edges are translucent white hairlines, never solid grey; depth on dark = a lighter surface + hairline.
+   SECTIONS: after the hero they alternate .light / .dark, each with the ZJXØHN logo as a watermark (see "logo backdrops"). */
 :root{
   color-scheme:dark;
   /* surfaces, darkest to lightest — one hue, low chroma */
@@ -50,6 +51,29 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mute);font-size:var(--fs-lede);line-height:1.5;margin-top:16px}
 .note{font-size:var(--fs-cap);color:var(--grey);margin:16px 0 0}
+
+/* logo backdrops: sections alternate light / dark, starting light on Journey.
+   Each logo sits centred over a veil in its own paper colour, so it reads as a watermark behind the content.
+   A light section re-points the colour tokens, so every component inside it flips to dark-on-light. */
+.band.light,.band.dark{background-repeat:no-repeat;background-position:center;background-size:auto,min(92%,1100px) auto}
+.band.light{
+  color-scheme:light;
+  --ink:oklch(.2 .01 250);--mute:oklch(.38 .01 250);--grey:oklch(.46 .01 250);--grey-hi:oklch(.26 .01 250);
+  --bg:#fff;--bg2:rgb(0 0 0/.05);--card:rgb(255 255 255/.55);--card-hi:rgb(255 255 255/.8);
+  --line:rgb(0 0 0/.12);--edge:rgb(0 0 0/.28);--fill-hover:rgb(0 0 0/.06);
+  --blue:oklch(.5 .13 245);--blue-hover:oklch(.44 .13 245);--blue-ink:#fff;
+  color:var(--ink);
+  background-color:#fff;
+  background-image:linear-gradient(rgb(255 255 255/.86),rgb(255 255 255/.86)),url("../assets/zjxon logo image light mode.jpeg");
+}
+.band.dark{
+  color:var(--ink);
+  background-color:#1a1a1a;
+  background-image:linear-gradient(rgb(26 26 26/.72),rgb(26 26 26/.72)),url("../assets/zjxohn logo dark mode.jpeg");
+}
+
+/* the one card style for both themes: see-through, with a border you can actually see */
+.glass{background:transparent;border:1.5px solid var(--edge);box-shadow:none}
 
 /* scroll-in reveal (toggled by scripts/reveal.js) — short and small; the panorama strips are the big moment */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}

@@ -1,16 +1,12 @@
-/* Skills: skill cloud and detail panel */
-#skills{background:var(--bg2)}
-.sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
-.cloud{display:flex;flex-wrap:wrap;gap:8px}
-.sk{min-height:44px;padding:0 18px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-@media (hover:hover) and (pointer:fine){.sk:not([aria-pressed=true]):hover{background:var(--card-hi)}}
-.sk[aria-pressed=true]{background:var(--blue);color:var(--blue-ink);box-shadow:none}
-.detail{position:sticky;top:96px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--r-lg);padding:24px}
-.detail .g{font-weight:500;color:var(--grey);font-size:var(--fs-cap)}
-.detail h3{margin:4px 0 8px}
-.detail p{color:var(--mute);margin:0}
-.lvl{display:flex;gap:6px;margin-top:20px}
-.lvl i{flex:1;height:6px;border-radius:var(--r-pill);background:var(--edge)}
+/* Skills: every skill visible at once, grouped; each card shows its level and where it is used */
+.sgroups{display:grid;gap:clamp(32px,4vw,48px);margin-top:40px}
+.sgroup h3{font-size:var(--fs-cap);font-family:"Instrument Sans",system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.skcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.skc{border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column}
+.skc h4{margin:0;font:700 18px/1.3 Archivo,system-ui,sans-serif;color:var(--ink)}
+.lvl{display:flex;gap:6px;margin-top:14px}
+.lvl i{flex:1;height:6px;border-radius:var(--r-pill);background:var(--line)}
 .lvl i.on{background:var(--grey-hi)}
 .lvl-label{display:block;margin-top:8px;font-size:var(--fs-cap);color:var(--grey);font-variant-numeric:tabular-nums}
-@media(max-width:800px){.sgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static}}
+.skc p{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.skc .use{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:4px}

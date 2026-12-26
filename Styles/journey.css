@@ -1,15 +1,18 @@
 /* Journey: the road of stops with expandable lessons */
-#journey{background:var(--bg)}
+
 .road{position:relative;margin-top:56px;display:grid;gap:clamp(32px,5vw,64px)}
-/* the road's centre line is the spine: dots are positioned so their centre sits exactly on it */
-.road::before,.road .fillr{content:"";position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:4px}
-.road::before{bottom:0;background:repeating-linear-gradient(var(--edge) 0 10px,transparent 10px 20px)}
-.road .fillr{height:0;background:var(--grey-hi)}
-.stop{position:relative;width:calc(50% - 44px);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--r-lg);padding:24px}
+/* the road's centre line is the spine: dots are positioned so their centre sits exactly on it.
+   scripts/scroll.js sets --a (first dot's centre) and --len (first to last dot), so the line runs dot to dot,
+   and grows .fillr as you read; each dot lights (.on) when the fill reaches it. */
+.road::before,.road .fillr{content:"";position:absolute;left:50%;top:var(--a,0);width:4px;margin-left:-2px;border-radius:4px}
+.road::before{height:var(--len,100%);background:repeating-linear-gradient(var(--edge) 0 10px,transparent 10px 20px)}
+.road .fillr{height:0;background:var(--grey-hi);transition:height .35s var(--ease-out)}
+.stop{position:relative;width:calc(50% - 44px);border-radius:var(--r-lg);padding:24px}
 .stop:nth-child(odd){margin-left:auto}
 .stop::after{content:"";box-sizing:border-box;position:absolute;top:28px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--grey);transition:background-color .3s ease,border-color .3s ease}
-.stop:nth-child(odd)::after{left:-53px}.stop:nth-child(even)::after{right:-53px}
-.stop.in::after{border-color:var(--grey-hi);background:var(--grey-hi)}
+/* -53px puts the dot centre on the spine; minus the 1.5px card border, since ::after is placed from the padding box */
+.stop:nth-child(odd)::after{left:-54.5px}.stop:nth-child(even)::after{right:-54.5px}
+.stop.on::after{border-color:var(--grey-hi);background:var(--grey-hi)}
 .when{font-weight:500;color:var(--grey);font-size:var(--fs-cap);line-height:20px;margin-bottom:4px}
 .stop p{margin:8px 0 0;color:var(--mute)}
 .stop button{display:inline-flex;align-items:center;gap:6px;margin:12px 0 -10px;background:none;border:0;color:var(--blue);font:600 15px "Instrument Sans",sans-serif;padding:10px 0;min-height:44px;cursor:pointer}
@@ -19,9 +22,9 @@
 .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.77,0,.175,1)}
 .more>div{overflow:hidden}
 .stop.open .more{grid-template-rows:1fr}
-.lesson{margin-top:16px;padding:16px;border-radius:var(--r-sm);background:var(--bg2);color:var(--ink)}
+.lesson{margin-top:16px;padding:16px;border-radius:var(--r-sm);border:1px dashed var(--edge);color:var(--ink)}
 @media(max-width:760px){
   .road::before,.road .fillr{left:14px}
   .stop,.stop:nth-child(odd){width:auto;margin-left:44px;padding:20px}
-  .stop:nth-child(odd)::after,.stop:nth-child(even)::after{left:-39px;right:auto;top:24px}
+  .stop:nth-child(odd)::after,.stop:nth-child(even)::after{left:-40.5px;right:auto;top:24px}
 }

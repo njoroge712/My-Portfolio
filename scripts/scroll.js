@@ -2,21 +2,41 @@
    the panoramic scroll engine, and a plain vertical fallback for reduced motion. */
 {
 const nav=$('#nav'),bar=$('#bar');
-const fillr=$('#fillr'),jr=$('#road');
+const fillr=$('#fillr'),jr=$('#road'),jsec=$('#journey'),stops=$$('#road .stop');
+/* Journey route: the line runs from the first dot to the last, and the fill follows a "reading line".
+   The reading line starts 60% down the screen and slides to the bottom edge as the section is scrolled
+   through, so the last stop is always reached by the time the section ends (the old version measured
+   against a fixed 60% line, which a tall section's last stops never crossed). */
+const road=()=>{
+  if(!stops.length)return;
+  const dot=s=>s.offsetTop+s.clientTop+parseFloat(getComputedStyle(s,'::after').top)+9;  // dot centre, in road px
+  const ds=stops.map(dot),a=ds[0],z=ds[ds.length-1];
+  jr.style.setProperty('--a',a+'px');jr.style.setProperty('--len',(z-a)+'px');
+  const vh=innerHeight,sr=jsec.getBoundingClientRect();
+  let end=0;
+  if(Math.abs(sr.left)<1){  // only once the journey has arrived on screen (not while it waits off to the side)
+    const span=sr.height-vh,t=span>0?Math.min(1,Math.max(0,-sr.top/span)):(sr.top<=0?1:0);
+    end=vh*(.6+.4*t)-jr.getBoundingClientRect().top;
+  }
+  fillr.style.height=Math.max(0,Math.min(z,end)-a)+'px';
+  stops.forEach((s,i)=>s.classList.toggle('on',ds[i]<=end+1));
+};
 const ui=(pos,max,curId)=>{
   bar.style.width=(max>0?Math.min(1,pos/max)*100:0)+'%';
   nav.classList.toggle('solid',pos>40);
-  const r=jr.getBoundingClientRect(),p=(innerHeight*.6-r.top)/r.height;
-  fillr.style.height=Math.max(0,Math.min(1,p))*100+'%';
+  road();
   for(const a of $$('.links a'))a.classList.toggle('on',a.getAttribute('href')==='#'+curId);
 };
 
 /* ===== Panoramic scroll engine (modelled on the Panoramic Framer template) =====
-   Vertical scroll drives the story sideways: each next section slides in from the right,
-   cut into four strips that fan out and lock together as it arrives, while the section
-   it covers darkens. Sections taller than the screen scroll up inside their panel first. */
-const DESKTOP={OFF:[0,700,1400,1050],SLIDE:1.2,SMOOTH:.04};  // strip spread px · scroll per slide (screens) · glide
-const PHONE  ={OFF:[0,200,400,300], SLIDE:.6, SMOOTH:.06};
+   Vertical scroll drives the story sideways: each next section is cut into four horizontal strips
+   (background and all) that slide in from the right one after another and lock together as it
+   arrives, while the section they cover darkens and shows between them. Sections taller than the screen scroll up inside their panel first. */
+/* Each strip runs its own slide, started a little later than the one before it in ORDER
+   (0 = first to move). LAG is how much of the slide the last strip waits before it sets off. */
+const DESKTOP={ORDER:[0,2,4,3],LAG:.4,SLIDE:1.2,SMOOTH:.04};  // strip order · stagger · scroll per slide (screens) · glide
+const PHONE  ={ORDER:[0,2,4,3],LAG:.3,SLIDE:.6, SMOOTH:.06};
+const easeOut=t=>1-(1-t)*(1-t)*(1-t);
 const DARKEN=.8, BANDS=4;
 const pano=$('#pano'),root=document.documentElement;
 const clamp=v=>v<0?0:v>1?1:v;
@@ -48,15 +68,22 @@ const makeBands=o=>{
 const render=pos=>{
   let curI=0;
   panels.forEach((o,i)=>{
-    const lp=i?clamp((pos-o.ss)/S):1, x=(1-lp)*cw;
-    o.p.style.transform=x>.5?`translate3d(${x}px,0,0)`:'';
+    const lp=i?clamp((pos-o.ss)/S):1;
     const y=Math.min(Math.max(pos-o.ds,0),o.dw);
     o.inner.style.transform=y?`translate3d(0,${-y}px,0)`:'';
-    if(i&&lp>0&&lp<1){
+    const moving=i&&lp>0&&lp<1;
+    // waiting off to the right / arrived: the panel moves as one piece. In transit it stays put and goes
+    // see-through, and only its strips move, so the whole section (background included) arrives in strips.
+    o.p.style.transform=lp===0?`translate3d(${cw}px,0,0)`:'';
+    if(o.p.classList.contains('moving')!==!!moving)o.p.classList.toggle('moving',!!moving);
+    if(moving){
       if(!o.bands)makeBands(o);
       o.inner.style.visibility='hidden';
-      const amt=clamp(x/cw);
-      o.bandEls.forEach((b,k)=>b.style.transform=`translate3d(${(cfg.OFF[k]||0)*amt}px,0,0)`);
+      const top=Math.max(...cfg.ORDER),run=1-cfg.LAG;
+      o.bandEls.forEach((b,k)=>{
+        const sp=easeOut(clamp((lp-(cfg.ORDER[k]||0)/top*cfg.LAG)/run));
+        b.style.transform=sp<1?`translate3d(${(1-sp)*cw}px,0,0)`:'';
+      });
     }else if(o.bands)dropBands(o);
     const nx=panels[i+1],k=nx?clamp((pos-nx.ss)/S):0;
     o.p.style.filter=k>0?`brightness(${1-DARKEN*k})`:'';
