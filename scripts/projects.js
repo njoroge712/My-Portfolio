@@ -8,7 +8,7 @@ const drawF=()=>{
   filters.innerHTML=langs.map(t=>`<button class="chip" aria-pressed="${t===pick}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
 };
 const card=p=>`<article class="card glass">
-  ${p.img?`<div class="thumb"><img src="${esc(p.img)}" alt="${esc(p.alt||'')}" loading="lazy"></div>`:''}
+  ${p.img?`<div class="thumb${p.frame==='terminal'?' term':''}"><img src="${esc(p.img)}" alt="${esc(p.alt||'')}" loading="lazy"></div>`:''}
   <div class="body">
     <div class="meta"><span class="lang">${esc(p.lang)}</span><span class="year">${esc(p.year)}</span></div>
     <h3>${esc(p.title)}</h3>
