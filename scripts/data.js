@@ -1,10 +1,15 @@
 /* Site content: edit projects and skills here. */
 
 /* ===== Edit your projects here ===== */
+/* Fields: title · lang (shown on the card, and used for the filter chips) · year · blurb · stack (tags)
+   · img + alt (screenshot in assets/projects/) · repo (link to the code). Newest first. */
 const PROJECTS=[
-  {title:'Kinangop Digital Hub',type:'Mission',blurb:'Concept for a solar-powered community learning centre teaching digital literacy to young people in Kinangop.',stack:['Research','Community','Solar'],color:'#1b1c1f',mark:'KD'},
-  {title:'Personal mission video',type:'ALU',blurb:'A short film on growing up with little exposure to technology, and why I want to change that.',stack:['Storytelling','Video'],color:'#24262a',mark:'MV'},
-  {title:'This portfolio',type:'Code',blurb:'An interactive site that tells my story as a journey across the highlands.',stack:['HTML','CSS','JavaScript'],color:'#111214',mark:'</>'}
+  {title:'Multi-Variable Equity Scoring System',lang:'C',year:2026,
+   blurb:'Scores community regions from 0 to 100 by weighing income, infrastructure access and population density, then ranks them so the regions most in need of resources come first.',
+   stack:['Structs','CSV parsing','Weighted scoring','Unit tests'],
+   img:'assets/projects/equity-scorer.png',
+   alt:'Terminal output of the equity scorer: Kinangop Sector A scores 29 out of 100, Priority Allocation Required; Urban Hub Sector B scores 78, Resource Stable.',
+   repo:'https://github.com/njoroge712/multi-variable-equity-system'}
 ];
 
 /* ===== Edit your skills here (level 1–5) ===== */
