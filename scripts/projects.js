@@ -14,7 +14,10 @@ const card=p=>`<article class="card glass">
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.blurb)}</p>
     <div class="stack">${(p.stack||[]).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
-    ${p.repo?`<a class="repo" href="${esc(p.repo)}" target="_blank" rel="noopener">View the code on GitHub</a>`:''}
+    <div class="plinks">
+      ${p.live?`<a class="repo" href="${esc(p.live)}" target="_blank" rel="noopener">Visit the live site</a>`:''}
+      ${p.repo?`<a class="repo" href="${esc(p.repo)}" target="_blank" rel="noopener">View the code on GitHub</a>`:''}
+    </div>
   </div>
 </article>`;
 const drawP=()=>{const list=PROJECTS.filter(p=>pick==='All'||p.lang===pick);

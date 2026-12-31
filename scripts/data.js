@@ -3,7 +3,8 @@
 /* ===== Edit your projects here ===== */
 /* Fields: title · lang (shown on the card, and used for the filter chips) · year · blurb · stack (tags)
    · img + alt (screenshot in assets/projects/) · frame:'terminal' for a terminal capture, which is shown
-   whole inside a frame of its own colour (other screenshots fill the picture area) · repo (link to the code). */
+   whole inside a frame of its own colour (other screenshots fill the picture area) · repo (link to the code)
+   · live (optional link to the running site). */
 const PROJECTS=[
   {title:'Multi-Variable Equity Scoring System',lang:'C',year:2026,
    blurb:'Scores community regions from 0 to 100 by weighing income, infrastructure access and population density, then ranks them so the regions most in need of resources come first.',
@@ -16,7 +17,14 @@ const PROJECTS=[
    stack:['Responsive layout','Scroll animation','No frameworks'],
    img:'assets/projects/portfolio-v1.png',
    alt:'The portfolio’s landing screen: a photo of Njoroge in a grey shirt and tie in front of a hand-lettered map of Africa, with his name in large white letters.',
-   repo:'https://github.com/njoroge712/My-Portfolio'}
+   repo:'https://github.com/njoroge712/My-Portfolio'},
+  {title:'NTKT 1Africa Website',lang:'HTML, CSS & JavaScript',year:2026,
+   blurb:'Website for NTKT 1Africa, an ALU E-Lab think tank working on cheaper, instant cross-border payments for Nigerian families and small businesses. It has a cost calculator, English and French versions, light and dark mode, and a clickable prototype of a send-abroad feature using live exchange rates.',
+   stack:['Team project','Bilingual EN/FR','Light & dark mode','Live exchange rates'],
+   img:'assets/projects/ntkt-website.png',
+   alt:'The NTKT 1Africa home page: the headline “Transact money internationally with zero stress, zero trips and zero worries” over a map of Africa made of national flags.',
+   repo:'https://github.com/njoroge712/NTKT1Africa-s-Website',
+   live:'https://njoroge712.github.io/NTKT1Africa-s-Website/'}
 ];
 
 /* ===== Edit your skills here (level 1–5) ===== */
