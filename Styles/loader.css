@@ -1,0 +1,30 @@
+/* Loading screen: "Njoroge" rises in, "John Muroki" types out beneath it, then the name glides down
+   into place as the hero title while the black screen fades to reveal the photo. Run by scripts/loader.js;
+   shown only while html has .loading (set by the script in <head>: once per visit, not for section links). */
+.loader{display:none;position:fixed;inset:0;z-index:100;place-items:center;padding:0 max(5vw,16px);background:var(--hero);color:var(--ink);transition:background-color .7s var(--ease-out)}
+html.loading .loader,.loader.out,.loader.fade{display:grid}
+html.loading{overflow:hidden}  /* no scrolling the page away underneath it */
+.lname{display:grid;justify-items:center;gap:16px}
+/* same font, size, line-height and letter-spacing as .hero h1, so the hand-over is a pure move */
+.lword{font:800 clamp(56px,11vw,148px)/1 Archivo,system-ui,sans-serif;letter-spacing:-.022em;transform-origin:0 0;
+  opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.loader.in .lword{opacity:1;transform:none}
+.lline{display:flex;align-items:center;min-height:1.2em;font:600 clamp(18px,2.4vw,26px)/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:.04em;color:var(--mute);transition:opacity .3s ease}
+.lcur{display:inline-block;width:2px;height:1em;margin-left:4px;background:var(--grey-hi);animation:lblink 1s steps(1) infinite}
+@keyframes lblink{50%{opacity:0}}
+
+/* exit: the screen clears, the subtitle fades, and the word travels to the title's spot (transform set in JS) */
+.loader.out{background-color:transparent;pointer-events:none}
+.loader.out .lline{opacity:0}
+.loader.out .lword{transition:transform .9s cubic-bezier(.65,0,.35,1);text-shadow:0 2px 24px rgb(0 0 0/.4)}
+/* reduced motion: no travel, just a fade */
+.loader.fade{opacity:0;pointer-events:none;transition:opacity .45s ease}
+
+/* the hero waits underneath: title hidden (the loader's word becomes it), copy ready to rise in, photo paused
+   on its first frame until the exit starts */
+html.loading .hero h1{visibility:hidden}
+.hcopy>p,.hcopy .cta,.scroll-hint{transition:opacity .7s var(--ease-out) .1s,transform .7s var(--ease-out) .1s}
+.hcopy .cta,.scroll-hint{transition-delay:.22s}
+html.loading .hcopy>p,html.loading .hcopy .cta,html.loading .scroll-hint{opacity:0;transform:translateY(10px)}
+html.loading .photo{animation-play-state:paused}
+.loader.out~#pano .photo,.loader.fade~#pano .photo{animation-play-state:running}
