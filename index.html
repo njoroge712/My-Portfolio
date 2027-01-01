@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090a">
 <title>Njoroge's Portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for Njoroge, a student at African Leadership University, told as a journey from Kiambu to Kinangop to Kigali. Opens on a full-screen photo of Njoroge; scrolling slides each section in sideways as fanned strips over a darkening previous panel, panoramic-style. Visitors open journey stops, explore a mission to bridge the rural digital divide, and browse filterable project and skill sections. Black backgrounds with grey edges and light-blue buttons, and scroll-drawn route lines; a traveller-themed personal site.">
+<meta name="claude:search" content="A personal portfolio website for Njoroge, a student at African Leadership University, told as a journey from Kiambu to Kinangop to Kigali. Opens with a short loading screen where the name Njoroge rises in and John Muroki types out beneath it, then the name glides into place over a full-screen photo of Njoroge; scrolling slides each section in sideways as fanned strips over a darkening previous panel, panoramic-style. Visitors open journey stops, explore a mission to bridge the rural digital divide, and browse filterable project and skill sections. Black backgrounds with grey edges and light-blue buttons, and scroll-drawn route lines; a traveller-themed personal site.">
+<script>/* loading screen: once per visit, and not when arriving on a link to a section. scripts/loader.js runs it;
+   the timeout is a safety net so the page can never stay hidden behind it. */
+try{var h=location.hash;if(!sessionStorage.getItem('loaded')&&(!h||h==='#top')){var d=document.documentElement;d.classList.add('loading');setTimeout(function(){d.classList.remove('loading')},7000)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="Styles/base.css">
 <link rel="stylesheet" href="Styles/panorama.css">
 <link rel="stylesheet" href="Styles/nav.css">
 <link rel="stylesheet" href="Styles/hero.css">
+<link rel="stylesheet" href="Styles/loader.css">
 <link rel="stylesheet" href="Styles/journey.css">
 <link rel="stylesheet" href="Styles/mission.css">
 <link rel="stylesheet" href="Styles/projects.css">
@@ -21,6 +25,9 @@
 </head>
 <body>
 
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="lname"><span class="lword" id="lword">Njoroge</span><span class="lline"><span id="lsub"></span><span class="lcur"></span></span></div>
+</div>
 <div class="bar" id="bar"></div>
 <nav id="nav">
   <a class="logo" href="#top"><img src="assets/avatar.jpg" alt="" width="36" height="36">John M. Njoroge</a>
@@ -130,6 +137,7 @@
 </main>
 
 <script src="scripts/core.js"></script>
+<script src="scripts/loader.js"></script>
 <script src="scripts/data.js"></script>
 <script src="scripts/nav.js"></script>
 <script src="scripts/hero.js"></script>
