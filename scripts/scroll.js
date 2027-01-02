@@ -34,17 +34,20 @@ const ui=(pos,max,curId)=>{
    arrives, while the section they cover darkens and shows between them. Sections taller than the screen scroll up inside their panel first. */
 /* Each strip runs its own slide, started a little later than the one before it in ORDER
    (0 = first to move). LAG is how much of the slide the last strip waits before it sets off. */
-const DESKTOP={ORDER:[0,2,4,3],LAG:.4,SLIDE:1.2,SMOOTH:.04};  // strip order · stagger · scroll per slide (screens) · glide
-const PHONE  ={ORDER:[0,2,4,3],LAG:.3,SLIDE:.6, SMOOTH:.06};
+/* GLIDE is how quickly the picture catches up with the scrollbar, as a time constant in ms: about 7×GLIDE
+   to settle fully (≈0.6s), the same on any screen refresh rate. SNAP_GLIDE is a calmer one for snapping. */
+const DESKTOP={ORDER:[0,2,4,3],LAG:.4,SLIDE:1.2,GLIDE:85};  // strip order · stagger · scroll per slide (screens) · glide
+const PHONE  ={ORDER:[0,2,4,3],LAG:.3,SLIDE:.6, GLIDE:70};
+const SNAP_GLIDE=130, SNAP_IDLE=150, SNAP_DEADZONE=.06;
 const easeOut=t=>1-(1-t)*(1-t)*(1-t);
 const DARKEN=.8, BANDS=4;
 const pano=$('#pano'),root=document.documentElement;
 const clamp=v=>v<0?0:v>1?1:v;
-let panels=[],cfg=DESKTOP,vh=0,cw=0,S=0,total=0,cur=0,raf=0,spacer=null;
+let panels=[],cfg=DESKTOP,vh=0,cw=0,S=0,total=0,cur=0,raf=0,spacer=null,last=0,snapping=false;
 
 const idOf=o=>o.inner.id||(o.inner.querySelector('section[id]')||{}).id||'';
 const measure=()=>{
-  vh=innerHeight;cw=root.clientWidth;cfg=cw>=810?DESKTOP:PHONE;S=cfg.SLIDE*vh;
+  vh=innerHeight;cw=root.clientWidth;cfg=cw>=810?DESKTOP:PHONE;S=Math.round(cfg.SLIDE*vh);  // whole px: the browser scrolls in whole px, so every rest point must be reachable exactly
   let t=0;
   panels.forEach((o,i)=>{if(i){o.ss=t;t+=S}o.ds=t;o.dw=Math.max(0,o.inner.offsetHeight-vh);t+=o.dw});
   total=t;spacer.style.height=(total+vh)+'px';
@@ -68,7 +71,7 @@ const makeBands=o=>{
 const render=pos=>{
   let curI=0;
   panels.forEach((o,i)=>{
-    const lp=i?clamp((pos-o.ss)/S):1;
+    let lp=i?clamp((pos-o.ss)/S):1;if(lp<.002)lp=0;else if(lp>.998)lp=1;  // sub-pixel leftovers count as arrived / not started
     const y=Math.min(Math.max(pos-o.ds,0),o.dw);
     o.inner.style.transform=y?`translate3d(0,${-y}px,0)`:'';
     const moving=i&&lp>0&&lp<1;
@@ -85,20 +88,40 @@ const render=pos=>{
         b.style.transform=sp<1?`translate3d(${(1-sp)*cw}px,0,0)`:'';
       });
     }else if(o.bands)dropBands(o);
-    const nx=panels[i+1],k=nx?clamp((pos-nx.ss)/S):0;
+    const nx=panels[i+1];let k=nx?clamp((pos-nx.ss)/S):0;if(k>.998)k=1;
     o.p.style.filter=k>0?`brightness(${1-DARKEN*k})`:'';
     const gone=lp===0||k===1;if(o.p.inert!==gone)o.p.inert=gone;
     if(!i||pos>=o.ss+S*.5)curI=i;
   });
   ui(pos,total,idOf(panels[curI]));
 };
-const loop=()=>{
-  const target=scrollY;cur+=(target-cur)*cfg.SMOOTH;
-  if(Math.abs(target-cur)<.08)cur=target;
+const loop=now=>{
+  const target=scrollY,dt=Math.min(64,last?now-last:16);last=now;
+  cur+=(target-cur)*(1-Math.exp(-dt/(snapping?SNAP_GLIDE:cfg.GLIDE)));
+  if(Math.abs(target-cur)<.5)cur=target;
   render(cur);
-  raf=cur===target?0:requestAnimationFrame(loop);
+  if(cur===target){raf=0;last=0;snapping=false}else raf=requestAnimationFrame(loop);
 };
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+
+/* ===== Snap to rest =====
+   The page never rests part-way through a transition: that's where it looks like one section but the
+   other one is live. Once scrolling has stopped for SNAP_IDLE ms, a half-done transition is finished in
+   the direction you were scrolling (so one notch of the wheel is enough to move on), unless you only
+   nudged it by less than SNAP_DEADZONE, in which case it settles back. Never while a finger is down. */
+const transitAt=y=>panels.find((o,i)=>i&&y>o.ss&&y<o.ss+S);
+const snapTo=y=>{snapping=true;scrollTo(0,y);kick()};
+let idle=0,lastY=0,dir=1,touching=false;
+const onScrollSnap=()=>{
+  const y=scrollY;if(y!==lastY){dir=y>lastY?1:-1;lastY=y}
+  clearTimeout(idle);if(!touching)idle=setTimeout(settle,SNAP_IDLE);
+};
+const settle=()=>{
+  const y=scrollY,o=transitAt(y);if(!o)return;
+  const lp=(y-o.ss)/S;
+  const forward=dir>0?lp>SNAP_DEADZONE:lp>1-SNAP_DEADZONE;
+  snapTo(forward?o.ss+S:o.ss);
+};
 
 if(still){
   /* reduced motion: a normal vertical page */
@@ -116,6 +139,17 @@ if(still){
   if(location.hash)go(location.hash.slice(1));
   cur=scrollY;render(cur);
   addEventListener('scroll',kick,{passive:true});
+  lastY=scrollY;addEventListener('scroll',onScrollSnap,{passive:true});
+  addEventListener('touchstart',()=>{touching=true;clearTimeout(idle)},{passive:true});
+  const lift=()=>{touching=false;clearTimeout(idle);idle=setTimeout(settle,SNAP_IDLE)};
+  addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',lift,{passive:true});
+  /* click blocking: a section in transit catches every click (see .panel.moving in panorama.css), so nothing
+     hidden underneath gets pressed; a click there simply finishes the transition instead. */
+  pano.addEventListener('click',e=>{
+    const p=e.target.closest('.panel.moving');if(!p)return;
+    e.preventDefault();e.stopPropagation();
+    clearTimeout(idle);settle();  // same rule as stopping: carry on in the direction you were scrolling
+  },true);
   let rq=0;const remeasure=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;
     // keep the visitor's place: remember where they are relative to the current panel's start
     const y=scrollY;let k=0;panels.forEach((o,i)=>{if(y>=(i?o.ss:0))k=i});
