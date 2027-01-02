@@ -29,18 +29,30 @@ const ui=(pos,max,curId)=>{
 };
 
 /* ===== Panoramic scroll engine (modelled on the Panoramic Framer template) =====
-   Vertical scroll drives the story sideways: each next section is cut into four horizontal strips
-   (background and all) that slide in from the right one after another and lock together as it
-   arrives, while the section they cover darkens and shows between them. Sections taller than the screen scroll up inside their panel first. */
-/* Each strip runs its own slide, started a little later than the one before it in ORDER
+   Each next section is cut into strips (background and all) that arrive one after another and lock
+   together, while the section they cover darkens and shows between them. Sections taller than the
+   screen scroll up inside their panel first.
+
+   STRIPS switches the look:
+     'rows'    — four horizontal strips slide in from the right (the original sideways panorama)
+     'columns' — vertical columns rise from below in a left-to-right wave, following the scroll direction
+   Add ?strips=rows or ?strips=columns to the page address to compare without editing this file. */
+const STRIPS_DEFAULT='columns';
+const STRIPS=(()=>{const q=new URLSearchParams(location.search).get('strips');return q==='rows'||q==='columns'?q:STRIPS_DEFAULT})();
+/* Per layout: N strips; each runs its own slide, started a little later than the one before it in ORDER
    (0 = first to move). LAG is how much of the slide the last strip waits before it sets off. */
+const LAYOUTS={
+  rows:   {DESKTOP:{N:4,ORDER:[0,2,4,3],LAG:.4},           PHONE:{N:4,ORDER:[0,2,4,3],LAG:.3}},
+  columns:{DESKTOP:{N:6,ORDER:[0,1,2,3,4,5],LAG:.45},      PHONE:{N:4,ORDER:[0,1,2,3],LAG:.35}}  // fewer on phones: every strip is a full copy of the section
+};
+const COLS=STRIPS==='columns';
 /* GLIDE is how quickly the picture catches up with the scrollbar, as a time constant in ms: about 7×GLIDE
    to settle fully (≈0.6s), the same on any screen refresh rate. SNAP_GLIDE is a calmer one for snapping. */
-const DESKTOP={ORDER:[0,2,4,3],LAG:.4,SLIDE:1.2,GLIDE:85};  // strip order · stagger · scroll per slide (screens) · glide
-const PHONE  ={ORDER:[0,2,4,3],LAG:.3,SLIDE:.6, GLIDE:70};
+const DESKTOP={...LAYOUTS[STRIPS].DESKTOP,SLIDE:1.2,GLIDE:85};  // strips · scroll per slide (screens) · glide
+const PHONE  ={...LAYOUTS[STRIPS].PHONE,  SLIDE:.6, GLIDE:70};
 const SNAP_GLIDE=130, SNAP_IDLE=150, SNAP_DEADZONE=.06;
 const easeOut=t=>1-(1-t)*(1-t)*(1-t);
-const DARKEN=.8, BANDS=4;
+const DARKEN=.8;
 const pano=$('#pano'),root=document.documentElement;
 const clamp=v=>v<0?0:v>1?1:v;
 let panels=[],cfg=DESKTOP,vh=0,cw=0,S=0,total=0,cur=0,raf=0,spacer=null,last=0,snapping=false;
@@ -58,10 +70,14 @@ const makeBands=o=>{
   const top=o.inner.getBoundingClientRect().top;
   o.inner.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top-top<vh)el.classList.add('in')});
   const layer=document.createElement('div');layer.className='bands';layer.inert=true;layer.setAttribute('aria-hidden','true');
-  o.bandEls=[];
-  for(let b=0;b<BANDS;b++){
-    const bnd=document.createElement('div');bnd.className='bnd';bnd.style.top=b*100/BANDS+'%';
-    const sl=document.createElement('div');sl.className='slice';sl.style.top=-b*100+'%';
+  o.bandEls=[];o.travel=COLS?vh:cw;  // distance a strip travels: the screen's height for columns, its width for rows
+  const N=cfg.N,sz=100/N+'%';
+  for(let b=0;b<N;b++){
+    // each strip is a window onto a full-size copy of the section, offset so the strips tile the screen
+    const bnd=document.createElement('div');bnd.className='bnd';
+    const sl=document.createElement('div');sl.className='slice';
+    if(COLS){bnd.style.cssText=`left:${b*100/N}%;top:0;width:${sz};height:100%`;sl.style.cssText=`left:${-b*100}%;top:0;width:${N*100}%;height:100%`}
+    else{bnd.style.cssText=`top:${b*100/N}%;left:0;height:${sz};width:100%`;sl.style.cssText=`top:${-b*100}%;left:0;height:${N*100}%;width:100%`}
     const c=o.inner.cloneNode(true);c.style.transform='';c.style.visibility='';  // ids kept so #section styles apply; copy is inert and temporary
     c.querySelectorAll('.reveal').forEach(n=>n.classList.add('in'));
     sl.appendChild(c);bnd.appendChild(sl);layer.appendChild(bnd);o.bandEls.push(bnd);
@@ -75,9 +91,9 @@ const render=pos=>{
     const y=Math.min(Math.max(pos-o.ds,0),o.dw);
     o.inner.style.transform=y?`translate3d(0,${-y}px,0)`:'';
     const moving=i&&lp>0&&lp<1;
-    // waiting off to the right / arrived: the panel moves as one piece. In transit it stays put and goes
-    // see-through, and only its strips move, so the whole section (background included) arrives in strips.
-    o.p.style.transform=lp===0?`translate3d(${cw}px,0,0)`:'';
+    // waiting off-screen (right for rows, below for columns) / arrived: the panel moves as one piece. In transit
+    // it stays put and goes see-through, and only its strips move, so the whole section arrives in strips.
+    o.p.style.transform=lp===0?(COLS?`translate3d(0,${vh}px,0)`:`translate3d(${cw}px,0,0)`):'';
     if(o.p.classList.contains('moving')!==!!moving)o.p.classList.toggle('moving',!!moving);
     if(moving){
       if(!o.bands)makeBands(o);
@@ -85,7 +101,8 @@ const render=pos=>{
       const top=Math.max(...cfg.ORDER),run=1-cfg.LAG;
       o.bandEls.forEach((b,k)=>{
         const sp=easeOut(clamp((lp-(cfg.ORDER[k]||0)/top*cfg.LAG)/run));
-        b.style.transform=sp<1?`translate3d(${(1-sp)*cw}px,0,0)`:'';
+        const d=(1-sp)*o.travel;
+        b.style.transform=sp<1?(COLS?`translate3d(0,${d}px,0)`:`translate3d(${d}px,0,0)`):'';
       });
     }else if(o.bands)dropBands(o);
     const nx=panels[i+1];let k=nx?clamp((pos-nx.ss)/S):0;if(k>.998)k=1;
