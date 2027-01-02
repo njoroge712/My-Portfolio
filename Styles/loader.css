@@ -23,8 +23,9 @@ html.loading{overflow:hidden}  /* no scrolling the page away underneath it */
 /* the hero waits underneath: title hidden (the loader's word becomes it), copy ready to rise in, photo paused
    on its first frame until the exit starts */
 html.loading .hero h1{visibility:hidden}
-.hcopy>p,.hcopy .cta,.scroll-hint{transition:opacity .7s var(--ease-out) .1s,transform .7s var(--ease-out) .1s}
-.hcopy .cta,.scroll-hint{transition-delay:.22s}
-html.loading .hcopy>p,html.loading .hcopy .cta,html.loading .scroll-hint{opacity:0;transform:translateY(10px)}
+.hmain>p,.hmain .cta,.facts,.scroll-hint{transition:opacity .7s var(--ease-out) .1s,transform .7s var(--ease-out) .1s}
+.hmain .cta,.scroll-hint{transition-delay:.22s}
+.facts{transition-delay:.34s}
+html.loading .hmain>p,html.loading .hmain .cta,html.loading .facts,html.loading .scroll-hint{opacity:0;transform:translateY(10px)}
 html.loading .photo{animation-play-state:paused}
 .loader.out~#pano .photo,.loader.fade~#pano .photo{animation-play-state:running}

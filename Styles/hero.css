@@ -7,8 +7,36 @@
   linear-gradient(180deg,rgb(0 0 0/.5) 0%,rgb(0 0 0/.3) 8%,rgb(0 0 0/.1) 18%,rgb(0 0 0/0) 30%,rgb(0 0 0/.02) 40%,rgb(0 0 0/.08) 48%,rgb(0 0 0/.18) 56%,rgb(0 0 0/.32) 64%,rgb(0 0 0/.48) 72%,rgb(0 0 0/.64) 80%,rgb(0 0 0/.78) 88%,rgb(0 0 0/.88) 94%,rgb(0 0 0/.92) 100%),
   linear-gradient(90deg,rgb(0 0 0/.6) 0%,rgb(0 0 0/.5) 12%,rgb(0 0 0/.32) 26%,rgb(0 0 0/.14) 40%,rgb(0 0 0/.04) 50%,rgb(0 0 0/0) 58%)}
 @keyframes heroIn{from{opacity:0;transform:scale(1.08)}}
-.hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(48px,9vh,112px);max-width:1240px;margin:0 auto;width:100%}
+/* bottom row uses the full width: the story on the left, a quick "at a glance" column on the right
+   (over the map, clear of the photo's subject). Under 900px the facts drop below as a 2x2 grid. */
+.hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(56px,10vh,112px);max-width:1240px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(32px,5vw,80px);align-items:end}
 .hero h1{font-size:clamp(56px,11vw,148px);font-weight:800;line-height:1;letter-spacing:-.022em;text-shadow:0 2px 24px rgb(0 0 0/.4)}
 .hero p{font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:44ch;margin:16px 0 0;color:var(--ink);text-shadow:0 1px 12px rgb(0 0 0/.5)}
-.scroll-hint{position:absolute;right:max(5vw,16px);bottom:clamp(48px,9vh,112px);z-index:2;font-size:var(--fs-cap);color:var(--mute);writing-mode:vertical-rl}
+.scroll-hint{position:absolute;left:0;right:0;bottom:20px;z-index:2;text-align:center;font-size:var(--fs-cap);color:var(--mute);text-shadow:0 1px 8px rgb(0 0 0/.6);pointer-events:none}
+
+/* hero links: plain text, no pill; a blue underline draws in from the left on hover or keyboard focus */
+.hero .cta{gap:8px 32px;margin-top:20px}
+.tlink{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none;
+  font:600 var(--fs-lede)/1 "Instrument Sans",system-ui,sans-serif;text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.tlink::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;background:var(--blue);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-out)}
+.tlink span{transition:transform .3s var(--ease-out)}
+.tlink:focus-visible{outline:none}
+.tlink:focus-visible::after,.tlink:active::after{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){.tlink:hover::after{transform:scaleX(1)}.tlink:hover span{transform:translateX(4px)}}
+
+/* at a glance */
+.facts{margin:0;display:grid;text-shadow:0 1px 10px rgb(0 0 0/.6)}
+.facts>div{padding:12px 0;border-top:1px solid rgb(255 255 255/.18)}
+.facts dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-weight:500;color:var(--ink)}
+.facts a{color:var(--blue);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.facts a:hover{text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:900px){
+  .hcopy{grid-template-columns:minmax(0,1fr);gap:24px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  .facts>div{padding:8px 0}
+  .facts dd{font-size:15px}
+}
 @media(max-width:600px){.scroll-hint{display:none}}
